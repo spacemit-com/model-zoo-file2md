@@ -1,0 +1,22 @@
+version: 1
+module: components/model_zoo/file2md
+tests:
+  - name: file2md-contract
+    description: Validates public API and TXT direct conversion without model inference.
+    category: functional
+    scopes: [pr]
+    timeout_s: 120
+    workdir: module
+    command: |
+      cmake -S . -B build -DFILE2MD_BUILD_TESTS=ON
+      cmake --build build -j2
+      ctest --test-dir build --output-on-failure
+
+  - name: file2md-python-api-contract
+    description: Verifies the public Python bindings and conversion options.
+    category: functional
+    scopes: [pr]
+    timeout_s: 120
+    workdir: module
+    command: |
+      python3 tests/python_api_contract_test.py

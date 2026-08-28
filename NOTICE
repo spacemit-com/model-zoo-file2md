@@ -1,0 +1,9 @@
+SpacemiT File2MD
+
+Copyright 2026 SpacemiT (Hangzhou) Technology Co., Ltd.
+
+This component is distributed under the Apache License, Version 2.0.
+See the accompanying LICENSE file for the full license text.
+
+The Python wheel may include PDFium, which is distributed under its own
+license terms. See python/spacemit_file2md/PDFIUM_LICENSE for details.

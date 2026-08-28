@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>file2md</name>
+  <version>0.1.1</version>
+  <description>Document-to-Markdown inference using ONNX Runtime on SpacemiT platforms</description>
+  <maintainer email="support@spacemit.com">SpacemiT</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>cmake</buildtool_depend>
+  <build_depend>build-essential</build_depend>
+  <system_depend check="pkg-config --exists opencv4">libopencv-dev</system_depend>
+  <system_depend check="pkg-config --exists poppler-cpp">libpoppler-cpp-dev</system_depend>
+  <system_depend check="pkg-config --exists libarchive">libarchive-dev</system_depend>
+  <system_depend check="pkg-config --exists libxml-2.0">libxml2-dev</system_depend>
+  <system_depend check="pkg-config --exists libcurl">libcurl4-openssl-dev</system_depend>
+  <system_depend>pkg-config</system_depend>
+  <system_depend arch="riscv64">spacemit-onnxruntime</system_depend>
+  <system_depend arch="riscv64">python3-spacemit-ort</system_depend>
+  <system_depend>nlohmann-json3-dev</system_depend>
+  <exec_depend>libreoffice</exec_depend>
+  <exec_depend>chromium</exec_depend>
+  <exec_depend>python3-xlrd</exec_depend>
+  <export><build_type>cmake</build_type></export>
+</package>
