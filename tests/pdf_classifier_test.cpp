@@ -1,6 +1,10 @@
 #include "input/pdf_classifier.hpp"
 #include "pipeline/document_pipeline.hpp"
 
+// Keep these behavioral checks active in the Release build used on the board.
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <cassert>
 #include <filesystem>
 #include <fstream>

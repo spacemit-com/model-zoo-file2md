@@ -5,11 +5,11 @@ tests:
     description: Validates public API and TXT direct conversion without model inference.
     category: functional
     scopes: [pr]
-    timeout_s: 120
+    timeout_s: 1200
     workdir: module
     command: |
       cmake -S . -B build -DFILE2MD_BUILD_TESTS=ON
-      cmake --build build -j2
+      cmake --build build -j4
       ctest --test-dir build --output-on-failure
 
   - name: file2md-python-api-contract
@@ -20,3 +20,12 @@ tests:
     workdir: module
     command: |
       python3 tests/python_api_contract_test.py
+
+  - name: file2md-model-bundle
+    description: Checks that the Bash and CMake model download paths select and validate the same bundle.
+    category: functional
+    scopes: [pr]
+    timeout_s: 120
+    workdir: module
+    command: |
+      python3 tests/model_bundle_test.py

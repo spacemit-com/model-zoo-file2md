@@ -1,4 +1,7 @@
 #include "render/markdown_renderer.hpp"
+#include "render/table_html.hpp"
+#include "pipeline/formula_numbers.hpp"
+#include "pipeline/native_text.hpp"
 #include <algorithm>
 #include <array>
 #include <map>
@@ -130,28 +133,99 @@ std::string FixUtf8Mojibake(std::string text){
     for(size_t pos=0;(pos=text.find(bad,pos))!=std::string::npos;){text.replace(pos,bad.size(),good);pos+=good.size();}
     return text;
 }
-std::string RenderText(const DocumentBlock&block){auto value=block.type=="reference_content"?NormalizeReferenceSoftWraps(block.text):block.text;auto text=EscapeInlineText(NormalizeCompatibilityLigatures(std::move(value)));if(block.type=="text")text=EscapeBlockPrefix(std::move(text));return text;}
+std::string RenderText(const DocumentBlock&block){std::string text;if(!block.source_lines.empty())text=RenderReferenceParagraph(block);else {auto value=block.type=="reference_content"?NormalizeReferenceSoftWraps(block.text):block.text;text=EscapeInlineText(NormalizeCompatibilityLigatures(std::move(value)));}if(block.type=="text")text=EscapeBlockPrefix(std::move(text));return text;}
+struct VisualSegment {
+    std::string text;
+    bool html = false;
+};
+std::vector<VisualSegment> ReferenceVisualSegments(const DocumentBlock &block,
+                                                 const MarkdownRenderer &renderer) {
+    std::vector<VisualSegment> segments;
+    if(!block.visual_children.empty()) {
+        std::vector<const DocumentBlock *> children;
+        for(const auto &child:block.visual_children)children.push_back(&child);
+        std::stable_sort(children.begin(),children.end(),[](auto a,auto b){return a->order<b->order;});
+        for(const auto *child:children) {
+            auto rendered=ReferenceVisualSegments(*child,renderer);
+            segments.insert(segments.end(),rendered.begin(),rendered.end());
+        }
+    } else if(block.type=="image" || block.type=="chart") {
+        if(!block.image_path.empty())segments.push_back({"![]("+block.image_path+")",false});
+        if(!block.mermaid.empty()) {
+            // The reference treats the fence and its body as three HTML
+            // segments, preserving the body's original trailing newline.
+            segments.push_back({"```mermaid",true});
+            segments.push_back({block.mermaid,true});
+            segments.push_back({"```",true});
+        } else if(!block.image_path.empty() && !block.text.empty()) {
+            segments.push_back({"<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注："+block.text+"</div>",true});
+        }
+    } else {
+        DocumentIR fragment;fragment.pages.resize(1);fragment.pages[0].reference_layout=true;
+        fragment.pages[0].blocks.push_back(block);
+        auto text=renderer.Render(fragment);
+        if(!text.empty())segments.push_back({std::move(text),block.type=="table" && !block.table_markdown.empty()});
+    }
+    return segments;
+}
+std::string JoinVisualSegments(const std::vector<VisualSegment> &segments) {
+    std::string value;bool previous_html=false;
+    for(const auto &segment:segments) {
+        if(!value.empty())value+=previous_html?"\n\n":segment.html?"\n":"  \n";
+        value+=segment.text;previous_html=segment.html;
+    }
+    return value;
+}
 }
 std::string MarkdownRenderer::Render(const DocumentIR&document)const{
     std::ostringstream out;if(!document.title.empty())out<<"# "<<document.title<<"\n\n";
     for(const auto&page:document.pages){
         auto blocks=page.blocks;std::stable_sort(blocks.begin(),blocks.end(),[](auto&a,auto&b){return a.order<b.order;});
         for(const auto&b:blocks){
-            if(b.type=="header"||b.type=="footer"||b.type=="page_number"||b.type=="page_footnote")continue;
-            if(b.type=="doc_title"||b.type=="paragraph_title")out<<std::string(std::clamp(b.heading_level?b.heading_level:(b.type=="doc_title"?1:2),1,6),'#')<<" "<<EscapeInlineText(NormalizeCompatibilityLigatures(b.text))<<"\n\n";
-            else if(b.type=="display_formula"&&!b.latex.empty()){out<<"$$\n"<<b.latex;if(!b.formula_number.empty())out<<" \\tag{"<<b.formula_number<<"}";out<<"\n$$\n\n";}
+            if(b.type=="header"||b.type=="footer"||b.type=="page_number"||b.type=="page_footnote"||(page.reference_layout&&b.type=="aside_text"))continue;
+            if(page.reference_layout && (!b.visual_children.empty() || b.type=="image" || b.type=="chart")) {
+                const auto value=JoinVisualSegments(ReferenceVisualSegments(b,*this));
+                if(!value.empty())out<<value<<"\n\n";
+                continue;
+            }
+            if(!b.visual_children.empty()) {
+                std::string value;bool previous_html=false;
+                for(const auto &child:b.visual_children) {
+                    DocumentIR fragment;fragment.pages.resize(1);fragment.pages[0].reference_layout=true;
+                    fragment.pages[0].blocks.push_back(child);
+                    auto text=Render(fragment);if(text.empty())continue;
+                    const bool html=child.type=="table" && !child.table_markdown.empty();
+                    if(!value.empty())value+=previous_html?"\n\n":html?"\n":"  \n";
+                    value+=text;previous_html=html;
+                }
+                if(!value.empty())out<<value<<"\n\n";
+                continue;
+            }
+            if(b.type=="doc_title"||b.type=="paragraph_title")out<<std::string(std::clamp(b.heading_level?b.heading_level:(b.type=="doc_title"?1:2),1,6),'#')<<" "<<RenderText(b)<<"\n\n";
+            else if(b.type=="display_formula"&&!b.latex.empty()){out<<"$$\n"<<b.latex;if(!b.formula_number.empty())out<<"\\tag{"<<NormalizeReferenceFormulaTag(b.formula_number)<<"}";out<<"\n$$\n\n";}
             // Inline formulas normally get folded into their surrounding text
             // by MergeInlineFormulas. If one remains as an independent block,
             // render it as a complete Markdown paragraph. A trailing space
             // would glue the next heading into the same line ("$x$ ## 6 ...").
             else if(b.type=="inline_formula"&&!b.latex.empty())out<<"$"<<b.latex<<"$\n\n";
-            else if(b.type=="algorithm"&&!b.text.empty()){std::string fence=b.text.find("```")!=std::string::npos?"````":"```";out<<fence<<GuessCodeLanguage(b.text)<<"\n"<<b.text<<"\n"<<fence<<"\n\n";}
-            else if(b.type=="table"&&!b.table_markdown.empty())out<<FixUtf8Mojibake(b.table_markdown)<<"\n\n";
-            else if(!b.mermaid.empty()){if(!b.image_path.empty())out<<"![]("<<b.image_path<<")\n\n";out<<"```mermaid\n"<<b.mermaid<<"```\n\n";}
+            else if(b.type=="algorithm"&&!b.text.empty()){
+                if(page.reference_layout && !b.code_language.empty())out<<"```"<<b.code_language<<"\n"<<b.text<<"\n```\n\n";
+                else if(page.reference_layout)out<<RenderText(b)<<"\n\n";
+                else {std::string fence=b.text.find("```")!=std::string::npos?"````":"```";out<<fence<<GuessCodeLanguage(b.text)<<"\n"<<b.text<<"\n"<<fence<<"\n\n";}
+            }
+            else if(b.type=="table"&&!b.table_markdown.empty())out<<FormatReferenceTableEquations(page.reference_layout?b.table_markdown:FixUtf8Mojibake(b.table_markdown))<<"\n\n";
+            else if((b.type=="table"||b.type=="display_formula")&&!b.image_path.empty())out<<"![]("<<b.image_path<<")\n\n";
+            else if(!b.mermaid.empty()){if(!b.image_path.empty())out<<"![]("<<b.image_path<<")\n\n";out<<"```mermaid\n"<<b.mermaid;if(b.mermaid.back()!='\n')out<<'\n';out<<"```\n\n";}
             else if(b.type=="seal"){if(!b.image_path.empty())out<<"![seal]("<<b.image_path<<")\n\n";if(!b.text.empty())out<<RenderText(b)<<"\n\n";}
             else if((b.type=="image"||b.type=="chart")&&!b.image_path.empty()){out<<"![]("<<b.image_path<<")\n\n";if(!b.text.empty())out<<"<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注："<<EscapeHtml(b.text)<<"</div>\n\n";}
             else if(!b.text.empty())out<<RenderText(b)<<"\n\n";
         }
-    }return out.str();
+    }
+    auto result=out.str();
+    if(!document.pages.empty() && std::all_of(document.pages.begin(),document.pages.end(),[](const auto &p){return p.reference_layout;})){
+        const auto end=result.find_last_not_of(" \t\r\n");
+        result=end==std::string::npos?std::string{}:result.substr(0,end+1);
+    }
+    return result;
 }
 }

@@ -1,0 +1,2248 @@
+{
+  "cases": [
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "New table",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "New table"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "New table",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "New table"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "New table",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "New table"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "Table 1 (continued)"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "表1（续表）",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "表1（续表）",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "表1（续表）",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "表1（续表）"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "discontinued",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "discontinued"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "discontinued",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "discontinued"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "discontinued",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "discontinued"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "(cont’d)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "(cont’d)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "(cont’d)",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "(cont’d)"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued), values",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued), values",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note",
+              "note2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "Table 1 (continued), values",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": [
+              "note",
+              "note2"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [
+              "Table 1 (continued), values"
+            ],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 90,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 91,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 109,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 110,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 111,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "A new paragraph",
+            "footnotes": [],
+            "width": 100,
+            "below": true
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          },
+          {
+            "text": "A new paragraph"
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          },
+          {
+            "text": "interruption"
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          },
+          {
+            "text": "interruption"
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "text": "interruption"
+          },
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "text": "interruption"
+          },
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>C</td>\n    <td>3</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr><tr>\n<td>C</td>\n<td>3</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>B</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>B</td>\n  </tr>\n</table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td colspan=\"2\">A</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>B</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td colspan=\"2\">A</td>\n</tr>\n<tr>\n<td colspan=\"2\">B</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>A</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td colspan=\"2\">B</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td colspan=\"2\">A</td>\n</tr>\n<tr>\n<td colspan=\"2\">B</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td rowspan=\"3\">Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td rowspan=\"3\"></td>\n    <td>B</td>\n  </tr>\n  <tr>\n    <td>C</td>\n  </tr>\n  <tr>\n    <td>D</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td rowspan=\"3\">Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n</tr>\n<tr>\n\n<td>B</td>\n</tr><tr>\n<td rowspan=\"2\"></td><td>C</td>\n</tr><tr>\n<td>D</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td rowspan=\"2\">Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td rowspan=\"2\">Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n  </tr>\n  <tr>\n    <td>C</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td rowspan=\"2\">Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n</tr>\n<tr>\n<td>B</td>\n<td>1</td>\n</tr>\n<tr>\n<td>C</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Ａ</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>old</td>\n    <td><b>&amp; literal &lt;value&gt;</b><br>line</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>A</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>new</td>\n    <td>中 文<br>next</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Ａ</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>old</td>\n<td><b>&amp; literal &lt;value&gt;</b><br/>line</td>\n</tr>\n<tr>\n<td>new</td>\n<td>中 文<br/>next</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": []
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "old"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": "(continued)",
+            "footnotes": [
+              "new"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "expected": [
+        [
+          {
+            "html": "<table>\n<tr>\n<td>Name</td>\n<td>Value</td>\n</tr>\n<tr>\n<td>A</td>\n<td>1</td>\n</tr>\n<tr>\n<td>B</td>\n<td>2</td>\n</tr></table>",
+            "captions": [],
+            "footnotes": [
+              "new"
+            ]
+          }
+        ],
+        [
+          {
+            "html": "",
+            "captions": [],
+            "footnotes": []
+          }
+        ]
+      ]
+    }
+  ],
+  "continuations": [
+    {
+      "text": "Table 1 (continued)",
+      "expected": true
+    },
+    {
+      "text": "discontinued",
+      "expected": false
+    },
+    {
+      "text": "未continued",
+      "expected": false
+    },
+    {
+      "text": "中 continued",
+      "expected": true
+    },
+    {
+      "text": "Table CONTINUED",
+      "expected": true
+    },
+    {
+      "text": "Table 1（续）",
+      "expected": true
+    },
+    {
+      "text": "续表",
+      "expected": true
+    },
+    {
+      "text": "(cont.)",
+      "expected": true
+    },
+    {
+      "text": "(cont’d)",
+      "expected": true
+    },
+    {
+      "text": "(…continued)",
+      "expected": true
+    },
+    {
+      "text": "(continued), text",
+      "expected": true
+    },
+    {
+      "text": "Ａcontinued",
+      "expected": false
+    },
+    {
+      "text": "1continued",
+      "expected": true
+    },
+    {
+      "text": "(continued)",
+      "expected": true
+    }
+  ],
+  "ordering_cases": [
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 1,
+      "expected_footnote_orders": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6,
+        7
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6,
+        7
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 5,
+      "expected_footnote_orders": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92,
+        93
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92,
+        93
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92,
+        93,
+        94
+      ]
+    },
+    {
+      "input": [
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>A</td>\n    <td>1</td>\n  </tr>\n</table>",
+            "caption": "Table results",
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [],
+            "width": 100,
+            "below": false
+          }
+        ],
+        [
+          {
+            "html": "<table>\n  <tr>\n    <td>Name</td>\n    <td>Value</td>\n  </tr>\n  <tr>\n    <td>B</td>\n    <td>2</td>\n  </tr>\n</table>",
+            "caption": null,
+            "footnotes": [
+              "note 0",
+              "note 1",
+              "note 2"
+            ],
+            "width": 100,
+            "below": false
+          }
+        ]
+      ],
+      "body_order": 91,
+      "expected_footnote_orders": [
+        92,
+        93,
+        94
+      ]
+    }
+  ]
+}

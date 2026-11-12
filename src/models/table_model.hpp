@@ -8,6 +8,7 @@
 namespace file2md {
 class TableModel{
 public:TableModel(const std::string&model_root,SpacemiT::File2MDProvider provider,int threads);~TableModel();
-std::string Predict(const cv::Mat&rgb,const std::vector<TextLine>&ocr_lines);
+std::string Predict(const cv::Mat&rgb,const std::vector<TextLine>&ocr_lines,
+                    const cv::Mat& wired_image = cv::Mat());
 private:struct Impl;std::unique_ptr<Impl>impl_;
 };}

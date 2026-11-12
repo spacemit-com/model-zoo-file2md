@@ -1,0 +1,1360 @@
+{
+  "opencv": "5.0.0",
+  "source": "mineru.utils.ocr_utils.get_rotate_crop_image_for_text_rec",
+  "cases": [
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          5.25
+        ],
+        [
+          29.0,
+          1.5
+        ],
+        [
+          30.75,
+          21.0
+        ],
+        [
+          4.0,
+          25.75
+        ]
+      ],
+      "shape": [
+        20,
+        27,
+        3
+      ],
+      "hash": 8345110035797508504,
+      "sha256": "2ec7be0c812bdfee4714f541c6d888843b345a809814fe0d623b230301d6e656"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          2.25,
+          5.25
+        ],
+        [
+          29.0,
+          1.75
+        ],
+        [
+          30.75,
+          21.0
+        ],
+        [
+          4.0,
+          25.5
+        ]
+      ],
+      "shape": [
+        20,
+        27,
+        3
+      ],
+      "hash": 8066469822866913586,
+      "sha256": "b80421ec734c7dc31e381745ec87dd2f06e036b8dc1b7a196c2cbf5a78ec3afa"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          2.5,
+          5.25
+        ],
+        [
+          29.0,
+          2.0
+        ],
+        [
+          30.75,
+          21.0
+        ],
+        [
+          4.0,
+          25.25
+        ]
+      ],
+      "shape": [
+        20,
+        27,
+        3
+      ],
+      "hash": 9469760944898818925,
+      "sha256": "8aaa1756bccd18c2b5e38b4e7e5ad004c04dae9d4b32ef5dce3c5125b06dc58b"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          2.875,
+          5.25
+        ],
+        [
+          29.0,
+          2.375
+        ],
+        [
+          30.75,
+          21.0
+        ],
+        [
+          4.0,
+          24.875
+        ]
+      ],
+      "shape": [
+        19,
+        27,
+        3
+      ],
+      "hash": 8481952734214466317,
+      "sha256": "d4a498cbdf989ca03eed0ba4c615fad90942423e832aa3fbffc4582beb6c6c27"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          3.375,
+          5.25
+        ],
+        [
+          29.0,
+          2.875
+        ],
+        [
+          30.75,
+          21.0
+        ],
+        [
+          4.0,
+          24.375
+        ]
+      ],
+      "shape": [
+        19,
+        26,
+        3
+      ],
+      "hash": 12353770319611208015,
+      "sha256": "2055e770c319f2d753745ce36980c0fbd814899345591b7d52e552dd4238220d"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          32.0,
+          0.0
+        ],
+        [
+          32.0,
+          28.0
+        ],
+        [
+          0.0,
+          28.0
+        ]
+      ],
+      "shape": [
+        28,
+        32,
+        3
+      ],
+      "hash": 10282546476749080517,
+      "sha256": "3b9db3b113c98755bfd2c5451e91de11865740ace53ca19c59abe2bb325a5e31"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          -2.5,
+          3.5
+        ],
+        [
+          33.75,
+          -1.0
+        ],
+        [
+          34.0,
+          26.0
+        ],
+        [
+          1.0,
+          31.0
+        ]
+      ],
+      "shape": [
+        27,
+        36,
+        3
+      ],
+      "hash": 7841255950214671503,
+      "sha256": "45a4e4a170d5f87cfaf46555e2baa215fa35c09ad346587924b5758be40662ac"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        28,
+        32,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          30.0,
+          1.0
+        ],
+        [
+          30.0,
+          27.0
+        ],
+        [
+          2.0,
+          27.0
+        ]
+      ],
+      "shape": [
+        26,
+        28,
+        3
+      ],
+      "hash": 3841521372965000025,
+      "sha256": "65e9eb8e8c1ad7f1eab4461c0c7cd97345ab64cd9699fc41c519610dbab461aa"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          5.25
+        ],
+        [
+          61.0,
+          1.5
+        ],
+        [
+          62.75,
+          41.0
+        ],
+        [
+          4.0,
+          45.75
+        ]
+      ],
+      "shape": [
+        40,
+        59,
+        3
+      ],
+      "hash": 9352781592886816498,
+      "sha256": "2581a760314a85502e209d5d589a78fc65b45b8cb4f9c8ad5203fa5d00564b68"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          2.25,
+          5.25
+        ],
+        [
+          61.0,
+          1.75
+        ],
+        [
+          62.75,
+          41.0
+        ],
+        [
+          4.0,
+          45.5
+        ]
+      ],
+      "shape": [
+        40,
+        58,
+        3
+      ],
+      "hash": 12845087812769988433,
+      "sha256": "86dd796b01e3528665f34e119f6d6d7a5ad04e16b89fd5e95e6ad46b4dd40628"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          2.5,
+          5.25
+        ],
+        [
+          61.0,
+          2.0
+        ],
+        [
+          62.75,
+          41.0
+        ],
+        [
+          4.0,
+          45.25
+        ]
+      ],
+      "shape": [
+        40,
+        58,
+        3
+      ],
+      "hash": 10237590889213387633,
+      "sha256": "2fd707e7c46fbaa8add5691678c2857cc6c96c710deed506176bf9be69482f94"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          2.875,
+          5.25
+        ],
+        [
+          61.0,
+          2.375
+        ],
+        [
+          62.75,
+          41.0
+        ],
+        [
+          4.0,
+          44.875
+        ]
+      ],
+      "shape": [
+        39,
+        58,
+        3
+      ],
+      "hash": 11252205920533407369,
+      "sha256": "ba53ba7aa6b95ef4d1534b30383e4fdab752b553d5ca860962477c5cc888c120"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          3.375,
+          5.25
+        ],
+        [
+          61.0,
+          2.875
+        ],
+        [
+          62.75,
+          41.0
+        ],
+        [
+          4.0,
+          44.375
+        ]
+      ],
+      "shape": [
+        39,
+        58,
+        3
+      ],
+      "hash": 16761814812209151320,
+      "sha256": "d48cf219b1c97a9cd9e1a9964703a5224f8f7a54e197a5e57a63017373fecb97"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          64.0,
+          0.0
+        ],
+        [
+          64.0,
+          48.0
+        ],
+        [
+          0.0,
+          48.0
+        ]
+      ],
+      "shape": [
+        48,
+        64,
+        3
+      ],
+      "hash": 17842142892242826021,
+      "sha256": "d607839339ca5ec759a8ff3f8ecfb8a08314be752402b45ad5802cb15ffb310f"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          -2.5,
+          3.5
+        ],
+        [
+          65.75,
+          -1.0
+        ],
+        [
+          66.0,
+          46.0
+        ],
+        [
+          1.0,
+          51.0
+        ]
+      ],
+      "shape": [
+        47,
+        68,
+        3
+      ],
+      "hash": 980909091726043089,
+      "sha256": "be30bcebecf956caf54ed6c85a7b35354dbeab85a2b1e913f13bb03e2836b21b"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        48,
+        64,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          62.0,
+          1.0
+        ],
+        [
+          62.0,
+          47.0
+        ],
+        [
+          2.0,
+          47.0
+        ]
+      ],
+      "shape": [
+        46,
+        60,
+        3
+      ],
+      "hash": 14457468763607376221,
+      "sha256": "92e81a3ba0eebf676db3e75fc94bd15e9a7160862e88f937a180e641f7d8c112"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          5.25
+        ],
+        [
+          157.0,
+          1.5
+        ],
+        [
+          158.75,
+          66.0
+        ],
+        [
+          4.0,
+          70.75
+        ]
+      ],
+      "shape": [
+        65,
+        155,
+        3
+      ],
+      "hash": 8303725762869594671,
+      "sha256": "8211557a2c7d6f8887a9527382ee9f89c8692fd14555eb541bc13eee6a474eb7"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          2.25,
+          5.25
+        ],
+        [
+          157.0,
+          1.75
+        ],
+        [
+          158.75,
+          66.0
+        ],
+        [
+          4.0,
+          70.5
+        ]
+      ],
+      "shape": [
+        65,
+        154,
+        3
+      ],
+      "hash": 2178201872802642789,
+      "sha256": "cf0557b881416c7e1e0279c46690d3ccdf2e2c7d59f045dd359b36766670858d"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          2.5,
+          5.25
+        ],
+        [
+          157.0,
+          2.0
+        ],
+        [
+          158.75,
+          66.0
+        ],
+        [
+          4.0,
+          70.25
+        ]
+      ],
+      "shape": [
+        65,
+        154,
+        3
+      ],
+      "hash": 14414548784433164322,
+      "sha256": "b4e2d79a1f173bbd996c4a195af162ff57df0980b2860aafcf81e9240e0efeab"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          2.875,
+          5.25
+        ],
+        [
+          157.0,
+          2.375
+        ],
+        [
+          158.75,
+          66.0
+        ],
+        [
+          4.0,
+          69.875
+        ]
+      ],
+      "shape": [
+        64,
+        154,
+        3
+      ],
+      "hash": 12568028691332150530,
+      "sha256": "0ca57a7fecf758f9152c499781cd5cba50f71d5147c1152a40eeac85eb68c47c"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          3.375,
+          5.25
+        ],
+        [
+          157.0,
+          2.875
+        ],
+        [
+          158.75,
+          66.0
+        ],
+        [
+          4.0,
+          69.375
+        ]
+      ],
+      "shape": [
+        64,
+        154,
+        3
+      ],
+      "hash": 4037088919425824392,
+      "sha256": "9807120c350b71f9542aa78a3b89103e36c822f7249a5a9c84380ba636e0cf5a"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          160.0,
+          0.0
+        ],
+        [
+          160.0,
+          73.0
+        ],
+        [
+          0.0,
+          73.0
+        ]
+      ],
+      "shape": [
+        73,
+        160,
+        3
+      ],
+      "hash": 2002174396510012613,
+      "sha256": "93b4c50635ace51b94789cd0165f09485056b525dde6a6473bd1492f0d0942db"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          -2.5,
+          3.5
+        ],
+        [
+          161.75,
+          -1.0
+        ],
+        [
+          162.0,
+          71.0
+        ],
+        [
+          1.0,
+          76.0
+        ]
+      ],
+      "shape": [
+        72,
+        164,
+        3
+      ],
+      "hash": 4953965964400247974,
+      "sha256": "8c77e7d9ee30a3254448bac33b9ce19737fcd1c15fe25268dfe4eaefd20c18be"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        73,
+        160,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          158.0,
+          1.0
+        ],
+        [
+          158.0,
+          72.0
+        ],
+        [
+          2.0,
+          72.0
+        ]
+      ],
+      "shape": [
+        71,
+        156,
+        3
+      ],
+      "hash": 5502411714324449253,
+      "sha256": "251f9582fd5168c93ca367c79bc9d53e477bdb10459dc0fcd3bb391c30788297"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          5.25
+        ],
+        [
+          28.0,
+          1.5
+        ],
+        [
+          29.75,
+          76.0
+        ],
+        [
+          4.0,
+          80.75
+        ]
+      ],
+      "shape": [
+        26,
+        75,
+        3
+      ],
+      "hash": 337222806790948384,
+      "sha256": "b278338fb54a97af68b75120c989647bac4accfacda96f6b63c6e3402d6b1c38"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          2.25,
+          5.25
+        ],
+        [
+          28.0,
+          1.75
+        ],
+        [
+          29.75,
+          76.0
+        ],
+        [
+          4.0,
+          80.5
+        ]
+      ],
+      "shape": [
+        26,
+        75,
+        3
+      ],
+      "hash": 3121438682768945438,
+      "sha256": "dfdf95f38d3eab7fdcf3c0fdbeffdf6863c2b34407cd1dc1ac2cfdaeffd1f1cc"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          2.5,
+          5.25
+        ],
+        [
+          28.0,
+          2.0
+        ],
+        [
+          29.75,
+          76.0
+        ],
+        [
+          4.0,
+          80.25
+        ]
+      ],
+      "shape": [
+        26,
+        75,
+        3
+      ],
+      "hash": 7253977672084321217,
+      "sha256": "9bf4bf88b16059c7e2a204263921e874ad39ad166d4c1239b6ce8b0aa153f3bc"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          2.875,
+          5.25
+        ],
+        [
+          28.0,
+          2.375
+        ],
+        [
+          29.75,
+          76.0
+        ],
+        [
+          4.0,
+          79.875
+        ]
+      ],
+      "shape": [
+        26,
+        74,
+        3
+      ],
+      "hash": 3696337014782946686,
+      "sha256": "a4d1b1ac9aba25f2388350c671a32683161c1a47b3fed11071f5bceaf5976a14"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          3.375,
+          5.25
+        ],
+        [
+          28.0,
+          2.875
+        ],
+        [
+          29.75,
+          76.0
+        ],
+        [
+          4.0,
+          79.375
+        ]
+      ],
+      "shape": [
+        25,
+        74,
+        3
+      ],
+      "hash": 7686197007712181560,
+      "sha256": "a0095ec67e848c0aa2a7515eccb216da95afc4301b43e21b58c8697545c5146c"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          31.0,
+          0.0
+        ],
+        [
+          31.0,
+          83.0
+        ],
+        [
+          0.0,
+          83.0
+        ]
+      ],
+      "shape": [
+        31,
+        83,
+        3
+      ],
+      "hash": 13022790938616781677,
+      "sha256": "9871c48dde4ba3f1e2e6214da483ed18ba0817aabaeb7bb28c31688d50171ed8"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          -2.5,
+          3.5
+        ],
+        [
+          32.75,
+          -1.0
+        ],
+        [
+          33.0,
+          81.0
+        ],
+        [
+          1.0,
+          86.0
+        ]
+      ],
+      "shape": [
+        35,
+        82,
+        3
+      ],
+      "hash": 944679271759435833,
+      "sha256": "24875b9621dae5ef5da387f79ba85dfc1b09fe495e103b084ca24efbf384d4de"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        83,
+        31,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          29.0,
+          1.0
+        ],
+        [
+          29.0,
+          82.0
+        ],
+        [
+          2.0,
+          82.0
+        ]
+      ],
+      "shape": [
+        27,
+        81,
+        3
+      ],
+      "hash": 160444394479147677,
+      "sha256": "d0fc05c645de058c5736b397527919e4cd0683643d95eca81fbe83971a13a33d"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          5.25
+        ],
+        [
+          254.0,
+          1.5
+        ],
+        [
+          255.75,
+          42.0
+        ],
+        [
+          4.0,
+          46.75
+        ]
+      ],
+      "shape": [
+        41,
+        252,
+        3
+      ],
+      "hash": 11940515426473494901,
+      "sha256": "e2cf99a9f6e054627d4016d2ddbc10b55e8330090ff5be86b1e521f4338fc43c"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          2.25,
+          5.25
+        ],
+        [
+          254.0,
+          1.75
+        ],
+        [
+          255.75,
+          42.0
+        ],
+        [
+          4.0,
+          46.5
+        ]
+      ],
+      "shape": [
+        41,
+        251,
+        3
+      ],
+      "hash": 6751514801365420858,
+      "sha256": "8a58d1ecb39b4e0a553cdbcde670159d95238de3b6331d09994e0f364377b98f"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          2.5,
+          5.25
+        ],
+        [
+          254.0,
+          2.0
+        ],
+        [
+          255.75,
+          42.0
+        ],
+        [
+          4.0,
+          46.25
+        ]
+      ],
+      "shape": [
+        41,
+        251,
+        3
+      ],
+      "hash": 2646848986249950848,
+      "sha256": "31da743cd6f3334cff5f2044843f0b7a4bd490792d35b4be90f169c920b387d6"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          2.875,
+          5.25
+        ],
+        [
+          254.0,
+          2.375
+        ],
+        [
+          255.75,
+          42.0
+        ],
+        [
+          4.0,
+          45.875
+        ]
+      ],
+      "shape": [
+        40,
+        251,
+        3
+      ],
+      "hash": 11893516129585460943,
+      "sha256": "2c5d1e48b17bf843134c829bd28020978d9edc12ea22d450d3a9ef9d5f7f4c9f"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          3.375,
+          5.25
+        ],
+        [
+          254.0,
+          2.875
+        ],
+        [
+          255.75,
+          42.0
+        ],
+        [
+          4.0,
+          45.375
+        ]
+      ],
+      "shape": [
+        40,
+        251,
+        3
+      ],
+      "hash": 15394032519937607116,
+      "sha256": "28ae926d14afe3a980d1765e792db22d8b18a203bfc46d6c4cca462ee4f12969"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          257.0,
+          0.0
+        ],
+        [
+          257.0,
+          49.0
+        ],
+        [
+          0.0,
+          49.0
+        ]
+      ],
+      "shape": [
+        49,
+        257,
+        3
+      ],
+      "hash": 14472040476720663248,
+      "sha256": "f772bc82cb78ffbde03812a4512d1eaa9b41ce65fe5dad7a4d3ac04bd4328e9f"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          -2.5,
+          3.5
+        ],
+        [
+          258.75,
+          -1.0
+        ],
+        [
+          259.0,
+          47.0
+        ],
+        [
+          1.0,
+          52.0
+        ]
+      ],
+      "shape": [
+        48,
+        261,
+        3
+      ],
+      "hash": 10399636232261201175,
+      "sha256": "905e9b6bf68a85839d053b8ae5dfc65407ce8f4c13fbdb3d1e67ee4dba31e7f0"
+    },
+    {
+      "pattern": true,
+      "source_shape": [
+        49,
+        257,
+        3
+      ],
+      "quad": [
+        [
+          2.0,
+          1.0
+        ],
+        [
+          255.0,
+          1.0
+        ],
+        [
+          255.0,
+          48.0
+        ],
+        [
+          2.0,
+          48.0
+        ]
+      ],
+      "shape": [
+        47,
+        253,
+        3
+      ],
+      "hash": 2671850232742992972,
+      "sha256": "ebe3eb7294c99a8912e12d03823abc3e36be7a77b35f4e81b6ea91ae22dcbd82"
+    },
+    {
+      "input_hex": "fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefefefffffffffffffffffffffffffefefefffffffffffffffffffefefeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffbababadadadaffffffffffffffffffeaeaeab9b9b9f7f7f7fffffffffffff1f1f1bcbcbceaeaeafffffffefefefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff6f6f6a5a5a56c6c6c747474adadadfbfbfbcccccc888888686868858585ecececdadada8e8e8e6868687e7e7ed9d9d9fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefefefffffffffffffffffffffffffffffffffffffefefefffffffffffffffffffffffffffffffffffffefefefffffffffffffffffffffffffffffffffffffffffffffffff3f3f36b6b6b5e5e5e4e4e4e878787f9f9f9adadad5c5c5c595959555555dfdfdfc2c2c2616161555555555555bebebeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd1d1d1a3a3a3969696c6c6c6fefefefffffffffffffffffffffffffffffffffffffffffffffffffafafac7c7c78c8c8c8f8f8f999999d0d0d0ffffffffffffebebeb8a8a8a6868688a8a8addddddfffffffffffff9f9f9b7b7b76a6a6a818181bebebefdfdfdd8d8d8929292696969979797f3f3f3e4e4e49999996a6a6a8d8d8de3e3e3ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc9c9c97171719393939e9e9e6b6b6bb4b4b4ffffffffffffffffffffffffffffffffffffffffffffffffdcdcdc616161323232373737535353c5c5c5ffffffededed999999747474585858202020595959e6e6e6fffffffdfdfdf8f8f8bcbcbcd6d6d6f1f1f1fffffffafafae0e0e0bdbdbde3e3e3fffffffcfcfce4e4e4bfbfbfdbdbdbfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9f9f95a5a5a676767efefefffffff767676555555d7d7d7fffffffffffffffffffffffffffffffffffff9f9f9b4b4b4838383c5c5c5b9b9b9c8c8c8f8f8f8ffffffe1e1e1adadadf3f3f3f6f6f68181810e0e0ebcbcbcfefefeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc3c3c3272727909090fcfcfcffffffaaaaaa313131989898ffffffffffffffffffffffffffffffffffffd1d1d16565658e8e8efffffffffffffffffffffffffdfdfdf6f6f6fefefeffffffffffffc4c4c42d2d2dcdcdcdfefefeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff8f8f8f1e1e1ea4a4a4ffffffffffffc4c4c42e2e2e707070fafafaffffffffffffffffffffffffffffffb1b1b12b2b2b272727535353b0b0b0fbfbfbffffffffffffffffffffffffffffffffffff9d9d9d939393fdfdfdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff767676202020b0b0b0ffffffffffffcecece3030305e5e5eefefeffffffffffffffffffffffffffcfcfcd4d4d49a9a9a7070702727271919199c9c9cfffffffffffffffffffdfdfddedede9292923333339c9c9cf7f7f7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff717171222222b4b4b4ffffffffffffcdcdcd2f2f2f5c5c5ceeeeeeffffffffffffffffffffffffffffffffffffffffffffffffd2d2d2444444272727d5d5d5fffffffffffffbfbfbc7c7c75f5f5f1f1f1f0e0e0eaaaaaafdfdfdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7e7e7e232323b0b0b0ffffffffffffc5c5c52c2c2c676767f4f4f4ffffffffffffffffffffffffffffffffffffffffffffffffffffffc1c1c12f2f2f9c9c9cffffffffffffffffffffffffffffffbcbcbc2121214e4e4ef5f5f5ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa2a2a2252525a1a1a1ffffffffffffb3b3b32b2b2b848484ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffe0e0e05e5e5e9b9b9bffffffffffffffffffffffffffffffffffff6f6f6f484848f1f1f1ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdcdcdc383838838383f9f9f9ffffff8e8e8e3d3d3db7b7b7fffffffffffffffffffffffffffffffcfcfcf5f5f5fafafaffffffffffffd1d1d16d6d6dd0d0d0fffffffffffffffffffffffffffffffafafa787878797979fafafaffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff858585636363cccccce4e4e4646464808080f2f2f2fffffff4f4f4d3d3d3d8d8d8ffffffebebeba0a0a0989898dcdcdcd5d5d5a4a4a49d9d9dfffffffdfdfde7e7e7c8c8c8d6d6d6dcdcdcc3c3c3696969d5d5d5fefefefffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff5f5f58484848383837b7b7b878787e3e3e3ffffffffffffd6d6d64c4c4c606060f8f8f8e6e6e65f5f5f171717545454787878a6a6a6fffffffffffff7f7f7a1a1a11e1e1e4f4f4f7070706d6d6dc9c9c9fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffefefeffffffffffffe1e1e1e3e3e3fffffffffffffefefefffffffefefeededededededffffffffffffffffffe0e0e0dededeffffffffffffffffffffffffffffffffffffe6e6e6d1d1d1e7e7e7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "pattern": false,
+      "source_shape": [
+        32,
+        116,
+        3
+      ],
+      "quad": [
+        [
+          42.0,
+          11.0
+        ],
+        [
+          96.0,
+          0.0
+        ],
+        [
+          100.0,
+          24.0
+        ],
+        [
+          47.0,
+          31.0
+        ]
+      ],
+      "shape": [
+        24,
+        55,
+        3
+      ],
+      "hash": 6140611425928919606,
+      "sha256": "ab5cb37293b84112202e1edb52ed0e2cd3f0a49208ad254162e674deca66f75e"
+    }
+  ]
+}

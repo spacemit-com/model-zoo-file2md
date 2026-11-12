@@ -5,5 +5,55 @@ Copyright 2026 SpacemiT (Hangzhou) Technology Co., Ltd.
 This component is distributed under the Apache License, Version 2.0.
 See the accompanying LICENSE file for the full license text.
 
+Upstream: the document-parsing implementation is based on OpenDataLab's MinerU
+project (https://github.com/opendatalab/MinerU), modified and ported to C++.
+The aligned upstream revision for the byte-exact Markdown output is 6d60c171.
+MinerU code and derivatives thereof remain subject to that revision's
+"MinerU Open Source License" (Apache-2.0 with additional terms), reproduced in
+docs/licenses/mineru-LICENSE.md. Copyright (c) MinerU Team. SpacemiT's original
+contributions are licensed under Apache-2.0.
+
+Model weights: derived from OpenDataLab/PDF-Extract-Kit-1.0 on ModelScope
+(https://www.modelscope.cn/models/OpenDataLab/PDF-Extract-Kit-1.0), which declares
+the Apache-2.0 license; the distributed ONNX models are converted/quantized
+derivatives of that model.
+
 The Python wheel may include PDFium, which is distributed under its own
 license terms. See python/spacemit_file2md/PDFIUM_LICENSE for details.
+
+The SpacemiT ONNX Runtime execution provider (libspacemit_ep), SpeRT
+(libspert) and the ONNX Runtime build they were validated with are not part of
+this repository. They are downloaded at build time from the File2MD
+third-party archive as spacemit-ep-2.0.8-a0-file2md.tar.gz. ONNX Runtime is
+Copyright (c) Microsoft Corporation, distributed under the MIT License; its
+license and third-party notices ship in that archive under licenses/. The
+SpacemiT EP and SpeRT are provided by SpacemiT (Hangzhou) Technology Co., Ltd.
+The TCM runtime they use is provided by the system package spacemit-tcm.
+
+The OCR polygon offset implementation includes Clipper 6.4.2 by Angus Johnson,
+distributed under the Boost Software License, Version 1.0. Copyright and license
+notices are retained in src/third_party/clipper6/clipper.cpp and clipper.hpp.
+
+The private reference argsort adapts NumPy's scalar indirect quicksort by
+Charles R. Harris. NumPy is distributed under the BSD 3-Clause License;
+see src/third_party/numpy/LICENSE.txt.
+OCR confidence also follows NumPy's float32 pairwise reduction from
+numpy/_core/src/umath/loops_utils.h.src under the same license.
+
+The private RVV-compatible resize follows OpenCV 5.0's floating-point
+interpolation algorithm, distributed under the Apache License, Version 2.0.
+See https://github.com/opencv/opencv/blob/5.0.0/hal/riscv-rvv/src/imgproc/resize.cpp.
+
+Private OCR perspective interpolation adapts OpenCV 5.0.0 genericWarp and
+bicubicRef from modules/imgproc/src/imgwarp.cpp and warp_kernels.simd.hpp,
+under the Apache License, Version 2.0. See src/third_party/opencv5/LICENSE.
+
+Native paragraph language identification uses prediction-only fastText sources
+from fasttext-predict 0.9.2.4, distributed under the MIT license. The unmodified
+lid.176.ftz model is distributed under CC BY-SA 3.0. Attribution and provenance
+are retained in src/third_party/fasttext/README.md, LICENSE and provenance.json.
+
+Native code language identification embeds Google's Magika standard_v3_3 model
+and configuration and ports its feature extraction and classification rules,
+under the Apache License, Version 2.0. See src/third_party/magika/LICENSE and
+README.md; Python wheels include MAGIKA_LICENSE.

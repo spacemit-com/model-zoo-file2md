@@ -9,7 +9,7 @@
 
 ```bash
 python3.14 -m pip install \
-  spacemit_file2md-0.1.1-cp314-cp314-linux_riscv64.whl
+  spacemit_file2md-0.1.2-cp314-cp314-linux_riscv64.whl
 ```
 
 模型和 PDFium 不包含在 Wheel 中。使用源码仓库提供的脚本准备运行依赖：

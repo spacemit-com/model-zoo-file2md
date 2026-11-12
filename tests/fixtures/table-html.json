@@ -1,0 +1,346 @@
+[
+  {
+    "input": "<td>&lt;eq&gt;literal&lt;/eq&gt;</td>",
+    "expected": "<td>&lt;eq&gt;literal&lt;/eq&gt;</td>"
+  },
+  {
+    "input": "<td><eq>unclosed</td>",
+    "expected": "<td><eq>unclosed</td>"
+  },
+  {
+    "input": "<td><EQ>case sensitive</EQ></td>",
+    "expected": "<td><EQ>case sensitive</EQ></td>"
+  },
+  {
+    "input": "<td><eq>1</eq> and <eq>x</eq></td>",
+    "expected": "<td>1 and  \\(x\\) </td>"
+  },
+  {
+    "input": "<td><eq>\\underline { { \\surd } }</eq></td>",
+    "expected": "<td> \\(\\underline { { \\surd } }\\) </td>"
+  },
+  {
+    "input": "<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>",
+    "expected": "<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\pm 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ± 0.44</td>"
+  },
+  {
+    "input": "<td><eq>x_{1}</eq></td>",
+    "expected": "<td> \\(x_{1}\\) </td>"
+  },
+  {
+    "input": "<td><eq>\\frac{1}{2}</eq></td>",
+    "expected": "<td> \\(\\frac{1}{2}\\) </td>"
+  },
+  {
+    "input": "<td><eq></eq></td>",
+    "expected": "<td> \\(\\) </td>"
+  },
+  {
+    "input": "<td><eq> </eq></td>",
+    "expected": "<td></td>"
+  },
+  {
+    "input": "<td><eq>\n</eq></td>",
+    "expected": "<td></td>"
+  },
+  {
+    "input": "<td><eq>a &lt; b &amp; c &gt; d</eq></td>",
+    "expected": "<td> \\(a < b & c > d\\) </td>"
+  },
+  {
+    "input": "<td><eq>&quot;quoted&quot; and &#x27;apostrophe&#x27;</eq></td>",
+    "expected": "<td> \\(\"quoted\" and 'apostrophe'\\) </td>"
+  },
+  {
+    "input": "<td><eq>&amp;lt;</eq></td>",
+    "expected": "<td> \\(&lt;\\) </td>"
+  },
+  {
+    "input": "<td><eq>１２ . ３４</eq></td>",
+    "expected": "<td>１２.３４</td>"
+  },
+  {
+    "input": "<td><eq>١٢ . ٣٤</eq></td>",
+    "expected": "<td>١٢.٣٤</td>"
+  },
+  {
+    "input": "<td><eq>²</eq></td>",
+    "expected": "<td> \\(²\\) </td>"
+  },
+  {
+    "input": "<td><eq>x\ny</eq></td>",
+    "expected": "<td> \\(x\ny\\) </td>"
+  },
+  {
+    "input": "<td><eq>\t 1\t . 2 </eq></td>",
+    "expected": "<td>1\t.2</td>"
+  },
+  {
+    "input": "<td><eq>  1 . 2  </eq></td>",
+    "expected": "<td>1.2</td>"
+  },
+  {
+    "input": "<td><eq>1\u001f2</eq></td>",
+    "expected": "<td>1\u001f2</td>"
+  },
+  {
+    "input": "<td><eq>1 2</eq></td>",
+    "expected": "<td>1 2</td>"
+  },
+  {
+    "input": "<td><eq>0 . 5</eq></td>",
+    "expected": "<td>0 .5</td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\approx 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≈ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\approx 1</eq></td>",
+    "expected": "<td>≈ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\approx</eq></td>",
+    "expected": "<td>1 ≈</td>"
+  },
+  {
+    "input": "<td><eq>1 \\approx 2 \\approx 3</eq></td>",
+    "expected": "<td>1 ≈ 2 ≈ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\approx 2</eq></td>",
+    "expected": "<td> \\(x \\approx 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\times 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 × 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\times 1</eq></td>",
+    "expected": "<td>× 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\times</eq></td>",
+    "expected": "<td>1 ×</td>"
+  },
+  {
+    "input": "<td><eq>1 \\times 2 \\times 3</eq></td>",
+    "expected": "<td>1 × 2 × 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\times 2</eq></td>",
+    "expected": "<td> \\(x \\times 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\leq 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≤ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\leq 1</eq></td>",
+    "expected": "<td>≤ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\leq</eq></td>",
+    "expected": "<td>1 ≤</td>"
+  },
+  {
+    "input": "<td><eq>1 \\leq 2 \\leq 3</eq></td>",
+    "expected": "<td>1 ≤ 2 ≤ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\leq 2</eq></td>",
+    "expected": "<td> \\(x \\leq 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\geq 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≥ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\geq 1</eq></td>",
+    "expected": "<td>≥ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\geq</eq></td>",
+    "expected": "<td>1 ≥</td>"
+  },
+  {
+    "input": "<td><eq>1 \\geq 2 \\geq 3</eq></td>",
+    "expected": "<td>1 ≥ 2 ≥ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\geq 2</eq></td>",
+    "expected": "<td> \\(x \\geq 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\neq 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≠ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\neq 1</eq></td>",
+    "expected": "<td>≠ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\neq</eq></td>",
+    "expected": "<td>1 ≠</td>"
+  },
+  {
+    "input": "<td><eq>1 \\neq 2 \\neq 3</eq></td>",
+    "expected": "<td>1 ≠ 2 ≠ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\neq 2</eq></td>",
+    "expected": "<td> \\(x \\neq 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\cdot 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 · 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\cdot 1</eq></td>",
+    "expected": "<td>· 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\cdot</eq></td>",
+    "expected": "<td>1 ·</td>"
+  },
+  {
+    "input": "<td><eq>1 \\cdot 2 \\cdot 3</eq></td>",
+    "expected": "<td>1 · 2 · 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\cdot 2</eq></td>",
+    "expected": "<td> \\(x \\cdot 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\div 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ÷ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\div 1</eq></td>",
+    "expected": "<td>÷ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\div</eq></td>",
+    "expected": "<td>1 ÷</td>"
+  },
+  {
+    "input": "<td><eq>1 \\div 2 \\div 3</eq></td>",
+    "expected": "<td>1 ÷ 2 ÷ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\div 2</eq></td>",
+    "expected": "<td> \\(x \\div 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>\\pm 1</eq></td>",
+    "expected": "<td>± 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\pm</eq></td>",
+    "expected": "<td>1 ±</td>"
+  },
+  {
+    "input": "<td><eq>1 \\pm 2 \\pm 3</eq></td>",
+    "expected": "<td>1 ± 2 ± 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\pm 2</eq></td>",
+    "expected": "<td> \\(x \\pm 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\le 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≤ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\le 1</eq></td>",
+    "expected": "<td>≤ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\le</eq></td>",
+    "expected": "<td>1 ≤</td>"
+  },
+  {
+    "input": "<td><eq>1 \\le 2 \\le 3</eq></td>",
+    "expected": "<td>1 ≤ 2 ≤ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\le 2</eq></td>",
+    "expected": "<td> \\(x \\le 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>3 . 8 7 \\ge 0 . 4 4</eq></td>",
+    "expected": "<td>3.87 ≥ 0.44</td>"
+  },
+  {
+    "input": "<td><eq>\\ge 1</eq></td>",
+    "expected": "<td>≥ 1</td>"
+  },
+  {
+    "input": "<td><eq>1 \\ge</eq></td>",
+    "expected": "<td>1 ≥</td>"
+  },
+  {
+    "input": "<td><eq>1 \\ge 2 \\ge 3</eq></td>",
+    "expected": "<td>1 ≥ 2 ≥ 3</td>"
+  },
+  {
+    "input": "<td><eq>x \\ge 2</eq></td>",
+    "expected": "<td> \\(x \\ge 2\\) </td>"
+  },
+  {
+    "input": "<td><eq>- 1 . 2</eq></td>",
+    "expected": "<td>-1.2</td>"
+  },
+  {
+    "input": "<td><eq>( 0 . 5 )</eq></td>",
+    "expected": "<td>(0.5)</td>"
+  },
+  {
+    "input": "<td><eq>9 9 %</eq></td>",
+    "expected": "<td>99%</td>"
+  },
+  {
+    "input": "<td><eq>1 / 2</eq></td>",
+    "expected": "<td>1/2</td>"
+  },
+  {
+    "input": "<td><eq>1 &lt; 2</eq></td>",
+    "expected": "<td>1<2</td>"
+  },
+  {
+    "input": "<td><eq>+ 1 = 2</eq></td>",
+    "expected": "<td>+1=2</td>"
+  },
+  {
+    "input": "<td><eq>\r\n 1 . 0 \t</eq></td>",
+    "expected": "<td>1.0</td>"
+  },
+  {
+    "input": "<td><eq>1e-3</eq></td>",
+    "expected": "<td> \\(1e-3\\) </td>"
+  },
+  {
+    "input": "<td><eq>{ 1 }</eq></td>",
+    "expected": "<td> \\({ 1 }\\) </td>"
+  },
+  {
+    "input": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>二</td>\n    <td>勘探工程</td>\n    <td>之</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>二</td>\n    <td>原油开发工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(一)</td>\n    <td>新区产能建设</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n</table>",
+    "expected": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>二</td>\n    <td>勘探工程</td>\n    <td>之</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>二</td>\n    <td>原油开发工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(一)</td>\n    <td>新区产能建设</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n</table>"
+  },
+  {
+    "input": "<table>\n<tr>\n<td rowspan=\"2\">序号<br/>序号</td>\n<td rowspan=\"2\">原投资类型</td>\n<td colspan=\"3\">新投资分类</td>\n</tr>\n<tr>\n<td>发展性投资</td>\n<td>更新性投资</td>\n<td>政策性投资</td>\n</tr>\n<tr>\n<td>二</td>\n<td>勘探工程</td>\n<td>之</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>二</td>\n<td>原油开发工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>(一)</td>\n<td>新区产能建设</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">序号<br/>序号</td>\n<td rowspan=\"2\">原投资类型<br/>原投资类型</td>\n<td colspan=\"3\">新投资分类</td>\n</tr><tr>\n<td>发展性投资</td>\n<td>更新性投资</td>\n<td>政策性投资</td>\n</tr><tr>\n<td>(二)</td>\n<td>老区产能建设</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(三)</td>\n<td>开发准备</td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(四)</td>\n<td>老油田技术改造</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新井</td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>侧钻井</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>油田地面技术改造</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>扩能工程</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>提质工程</td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(3)</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n</tr><tr>\n<td>(五)</td>\n<td>提高采收率</td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(六)</td>\n<td>开发先导</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>三</td>\n<td>系统配套工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(一)</td>\n<td>产能配套工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>油气储运工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建站库</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>扩能改造</td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(3)</td>\n<td>提质改造</td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(4)</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>供电工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>升压改造</td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>供排水工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建工程</td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n</tr><tr>\n<td>4</td>\n<td>道桥工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建道桥</td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n</tr><tr>\n<td>(二)</td>\n<td>安全隐患治理</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>提高标准</td>\n<td></td>\n<td></td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n</tr><tr>\n<td>(三)</td>\n<td>环保工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新工程</td>\n<td></td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>环保升级</td>\n<td></td>\n<td></td>\n<td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n</tr><tr>\n<td>(四)</td>\n<td>生产辅助工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新建/扩建工程</td>\n<td><eq>\\underline { { \\surd } }</eq></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>更新工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>迁建工程</td>\n<td></td>\n<td></td>\n<td>√</td>\n</tr><tr>\n<td>(五)</td>\n<td>节能降耗及系统优化</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(六)</td>\n<td>计算机工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新增软硬件</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>软硬件更新</td>\n<td></td>\n<td>V</td>\n<td></td>\n</tr><tr>\n<td>(七)</td>\n<td>非安装设备</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新增设备购置</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>已有设备更换</td>\n<td></td>\n<td>7</td>\n<td></td>\n</tr><tr>\n<td>()</td>\n<td>油气田防护工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr></table>",
+    "expected": "<table>\n<tr>\n<td rowspan=\"2\">序号<br/>序号</td>\n<td rowspan=\"2\">原投资类型</td>\n<td colspan=\"3\">新投资分类</td>\n</tr>\n<tr>\n<td>发展性投资</td>\n<td>更新性投资</td>\n<td>政策性投资</td>\n</tr>\n<tr>\n<td>二</td>\n<td>勘探工程</td>\n<td>之</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>二</td>\n<td>原油开发工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td>(一)</td>\n<td>新区产能建设</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr>\n<tr>\n<td rowspan=\"2\">序号<br/>序号</td>\n<td rowspan=\"2\">原投资类型<br/>原投资类型</td>\n<td colspan=\"3\">新投资分类</td>\n</tr><tr>\n<td>发展性投资</td>\n<td>更新性投资</td>\n<td>政策性投资</td>\n</tr><tr>\n<td>(二)</td>\n<td>老区产能建设</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(三)</td>\n<td>开发准备</td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(四)</td>\n<td>老油田技术改造</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新井</td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>侧钻井</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>油田地面技术改造</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>扩能工程</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>提质工程</td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(3)</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n</tr><tr>\n<td>(五)</td>\n<td>提高采收率</td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(六)</td>\n<td>开发先导</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>三</td>\n<td>系统配套工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(一)</td>\n<td>产能配套工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>油气储运工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建站库</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>扩能改造</td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(3)</td>\n<td>提质改造</td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(4)</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>供电工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>升压改造</td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>供排水工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建工程</td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n</tr><tr>\n<td>4</td>\n<td>道桥工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(1)</td>\n<td>新建道桥</td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(2)</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n</tr><tr>\n<td>(二)</td>\n<td>安全隐患治理</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>提高标准</td>\n<td></td>\n<td></td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n</tr><tr>\n<td>(三)</td>\n<td>环保工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>更新工程</td>\n<td></td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>环保升级</td>\n<td></td>\n<td></td>\n<td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n</tr><tr>\n<td>(四)</td>\n<td>生产辅助工程</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新建/扩建工程</td>\n<td> \\(\\underline { { \\surd } }\\) </td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>更新工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr><tr>\n<td>3</td>\n<td>迁建工程</td>\n<td></td>\n<td></td>\n<td>√</td>\n</tr><tr>\n<td>(五)</td>\n<td>节能降耗及系统优化</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>(六)</td>\n<td>计算机工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新增软硬件</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>软硬件更新</td>\n<td></td>\n<td>V</td>\n<td></td>\n</tr><tr>\n<td>(七)</td>\n<td>非安装设备</td>\n<td></td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>1</td>\n<td>新增设备购置</td>\n<td>√</td>\n<td></td>\n<td></td>\n</tr><tr>\n<td>2</td>\n<td>已有设备更换</td>\n<td></td>\n<td>7</td>\n<td></td>\n</tr><tr>\n<td>()</td>\n<td>油气田防护工程</td>\n<td></td>\n<td>√</td>\n<td></td>\n</tr></table>"
+  },
+  {
+    "input": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型<br>原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>(二)</td>\n    <td>老区产能建设</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(三)</td>\n    <td>开发准备</td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(四)</td>\n    <td>老油田技术改造</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新井</td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>侧钻井</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>油田地面技术改造</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>扩能工程</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>提质工程</td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(3)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(五)</td>\n    <td>提高采收率</td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(六)</td>\n    <td>开发先导</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>三</td>\n    <td>系统配套工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(一)</td>\n    <td>产能配套工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>油气储运工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建站库</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>扩能改造</td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(3)</td>\n    <td>提质改造</td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(4)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>供电工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>升压改造</td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>供排水工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建工程</td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>4</td>\n    <td>道桥工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建道桥</td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(二)</td>\n    <td>安全隐患治理</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>提高标准</td>\n    <td></td>\n    <td></td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n  </tr>\n  <tr>\n    <td>(三)</td>\n    <td>环保工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新工程</td>\n    <td></td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>环保升级</td>\n    <td></td>\n    <td></td>\n    <td><eq>\\underline { { \\boldsymbol { \\surd } } }</eq></td>\n  </tr>\n  <tr>\n    <td>(四)</td>\n    <td>生产辅助工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新建/扩建工程</td>\n    <td><eq>\\underline { { \\surd } }</eq></td>\n    <td></td>\n    <td></td>\n  </tr>\n</table>",
+    "expected": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型<br>原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>(二)</td>\n    <td>老区产能建设</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(三)</td>\n    <td>开发准备</td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(四)</td>\n    <td>老油田技术改造</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新井</td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>侧钻井</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>油田地面技术改造</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>扩能工程</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>提质工程</td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(3)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(五)</td>\n    <td>提高采收率</td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(六)</td>\n    <td>开发先导</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>三</td>\n    <td>系统配套工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(一)</td>\n    <td>产能配套工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>油气储运工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建站库</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>扩能改造</td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(3)</td>\n    <td>提质改造</td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(4)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>供电工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>升压改造</td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>供排水工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建工程</td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>4</td>\n    <td>道桥工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(1)</td>\n    <td>新建道桥</td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(2)</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(二)</td>\n    <td>安全隐患治理</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>提高标准</td>\n    <td></td>\n    <td></td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n  </tr>\n  <tr>\n    <td>(三)</td>\n    <td>环保工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>更新工程</td>\n    <td></td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>环保升级</td>\n    <td></td>\n    <td></td>\n    <td> \\(\\underline { { \\boldsymbol { \\surd } } }\\) </td>\n  </tr>\n  <tr>\n    <td>(四)</td>\n    <td>生产辅助工程</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新建/扩建工程</td>\n    <td> \\(\\underline { { \\surd } }\\) </td>\n    <td></td>\n    <td></td>\n  </tr>\n</table>"
+  },
+  {
+    "input": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型<br>原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>更新工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>迁建工程</td>\n    <td></td>\n    <td></td>\n    <td>√</td>\n  </tr>\n  <tr>\n    <td>(五)</td>\n    <td>节能降耗及系统优化</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(六)</td>\n    <td>计算机工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新增软硬件</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>软硬件更新</td>\n    <td></td>\n    <td>V</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(七)</td>\n    <td>非安装设备</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新增设备购置</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>已有设备更换</td>\n    <td></td>\n    <td>7</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>()</td>\n    <td>油气田防护工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n</table>",
+    "expected": "<table>\n  <tr>\n    <td rowspan=\"2\">序号<br>序号</td>\n    <td rowspan=\"2\">原投资类型<br>原投资类型</td>\n    <td colspan=\"3\">新投资分类</td>\n  </tr>\n  <tr>\n    <td>发展性投资</td>\n    <td>更新性投资</td>\n    <td>政策性投资</td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>更新工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>3</td>\n    <td>迁建工程</td>\n    <td></td>\n    <td></td>\n    <td>√</td>\n  </tr>\n  <tr>\n    <td>(五)</td>\n    <td>节能降耗及系统优化</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(六)</td>\n    <td>计算机工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新增软硬件</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>软硬件更新</td>\n    <td></td>\n    <td>V</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>(七)</td>\n    <td>非安装设备</td>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>1</td>\n    <td>新增设备购置</td>\n    <td>√</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>2</td>\n    <td>已有设备更换</td>\n    <td></td>\n    <td>7</td>\n    <td></td>\n  </tr>\n  <tr>\n    <td>()</td>\n    <td>油气田防护工程</td>\n    <td></td>\n    <td>√</td>\n    <td></td>\n  </tr>\n</table>"
+  }
+]

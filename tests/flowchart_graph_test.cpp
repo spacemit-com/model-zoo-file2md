@@ -2,7 +2,10 @@
 
 #include <algorithm>
 #include <cassert>
+#include <fstream>
+#include <iostream>
 #include <string>
+#include <nlohmann/json.hpp>
 
 using namespace file2md::flowchart;
 
@@ -68,10 +71,54 @@ int main() {
         {"f0", "f1"}, {"f1", "f2"},
         {"f3", "f4"}, {"f4", "f5"},
     };
-    assert(!ValidateFlowchartQuality(fragmented));
+    // The Python integration accepts disconnected components when the node,
+    // edge and text counts pass; connectivity is an advisory validator warning.
+    assert(ValidateFlowchartQuality(fragmented));
 
     Graph missing_text = graph;
     for (auto& node : missing_text.nodes) node.text.clear();
     assert(!ValidateFlowchartQuality(missing_text));
+
+#ifdef FILE2MD_FLOWCHART_GOLDENS
+    using nlohmann::json;
+    json fixture;std::ifstream(FILE2MD_FLOWCHART_GOLDENS)>>fixture;
+    for(const auto &test:fixture.at("node_decode_cases")) {
+        const auto &v=test["raw"];
+        const auto box=DecodeFlowchartNodeBox({v[0],v[1],v[2],v[3]},test["scale"],
+            test["left"],test["top"],test["width"],test["height"]);
+        if(json({box.x1,box.y1,box.x2,box.y2})!=test["expected"]) {
+            std::cerr<<"Float32 detector coordinate decoding differs from Python\n";std::abort();
+        }
+    }
+    for(const auto &test:fixture["cases"]) {
+        auto fail=[&](const char *stage){std::cerr<<test["name"]<<": "<<stage<<" differs from Python\n";std::abort();};
+        std::vector<Node> input;
+        for(const auto &d:test["detections"]) {
+            const auto &b=d["bbox"];Node node;node.bbox={b[0],b[1],b[2],b[3]};
+            node.shape=d["class_id"]==3?NodeShape::Diamond:d["class_id"]==4?NodeShape::Rounded:NodeShape::Rectangle;
+            input.push_back(std::move(node));
+        }
+        auto actual=PrepareFlowchartNodes(std::move(input));
+        std::vector<file2md::TextLine> words;
+        for(const auto &w:test["words"]){const auto &b=w[2];words.push_back({w[0],w[1],{b[0],b[1],b[2],b[3]}});}
+        AssignFlowchartWords(actual,words);
+        json actual_nodes=json::array();
+        for(const auto &n:actual)actual_nodes.push_back({{"id",n.id},{"shape",int(n.shape)},{"bbox",{n.bbox.x1,n.bbox.y1,n.bbox.x2,n.bbox.y2}},{"text",n.text}});
+        if(actual_nodes!=test["nodes"])fail("node sorting, geometry or word assignment");
+        std::vector<std::array<float,4>> segments;
+        for(const auto &v:test["lines"])segments.push_back({v[0],v[1],v[2],v[3]});
+        const auto recovered=RecoverPolylines(segments,actual,test["width"],test["height"]);
+        json actual_lines=json::array();for(const auto &line:recovered){json points=json::array();for(const auto &p:line.points)points.push_back({p.x,p.y});actual_lines.push_back(points);}
+        if(actual_lines!=test["polylines"])fail("polyline recovery");
+        std::vector<file2md::BBox> arrowheads;
+        for(const auto &v:test["heads"]){const auto &b=v["bbox"];arrowheads.push_back({b[0],b[1],b[2],b[3]});}
+        auto result=BuildGraphFromPolylines(actual,recovered,arrowheads,test["width"],test["height"]);
+        if(NeedsFlowchartInference(result))InferMissingConnections(result);
+        if(result.ToMermaid()!=test["expected_mermaid"]) {
+            std::cerr<<"expected:\n"<<test["expected_mermaid"].get<std::string>()<<"\nactual:\n"<<result.ToMermaid()<<"\n";fail("topology or Mermaid");
+        }
+        if(ValidateFlowchartQuality(result)!=test["accepted"].get<bool>())fail("acceptance");
+    }
+#endif
     return 0;
 }

@@ -53,10 +53,37 @@ sudo apt install -y build-essential cmake pkg-config \
 | `FILE2MD_BUILD_EXAMPLES` | ON | 构建 `file2md_demo` |
 | `FILE2MD_BUILD_TESTS` | ON | 构建 C++ 测试 |
 | `BUILD_PYTHON_BINDINGS` | OFF | 构建 pybind11 扩展 |
-| `FILE2MD_ORT_ROOT` | 空 | 指定 ONNX Runtime 安装前缀 |
+| `FILE2MD_ORT_ROOT` | 空 | 指定 ONNX Runtime 安装前缀；设置后不下载 EP 运行库 |
+| `FILE2MD_SPACEMIT_EP_FETCH` | riscv64 上 ON | 下载经过校验的 SpacemiT EP 运行库（含配套 ONNX Runtime） |
 | `FILE2MD_PDFIUM_FETCH` | ON | 系统没有 PDFium 时下载经过校验的运行库 |
 | `FILE2MD_REQUIRE_PDFIUM` | OFF | 找不到或无法下载 PDFium 时终止配置 |
 | `FILE2MD_MODEL_FETCH_OFF` | ON | 默认关闭 CMake 配置阶段的模型下载 |
+
+SpacemiT EP 运行库包含 `libspacemit_ep.so.2`（EP 2.0.8-a0）、它依赖的
+`libspert.so.1`（SpeRT 0.7.0）、经过验证的 ONNX Runtime `1.24.2+spacemit.a1`
+及其头文件。EP 在运行时直接使用进程内 ONNX Runtime 的内部符号，必须与同一套
+ONNX Runtime 一起使用。未通过 `FILE2MD_ORT_ROOT`/`FILE2MD_ORT_LIBRARY` 指定
+ONNX Runtime 时，CMake 会把这套运行库下载到：
+
+```text
+~/.cache/file2md/thirdparty/spacemit-ep-2.0.8-a0-file2md/
+```
+
+并用其中的 ONNX Runtime 构建；运行时自动加载同目录下的 EP，无需设置
+`LD_LIBRARY_PATH`。下载地址和手动下载方式：
+
+```text
+https://archive.spacemit.com/spacemit-ai/model_zoo/file2md/thirdparty/spacemit-ep-2.0.8-a0-file2md.tar.gz
+```
+
+```bash
+./scripts/download_ep.sh
+```
+
+下载文件使用固定 SHA-256 校验。TCM 由系统软件包 `spacemit-tcm` 提供（随
+`python3-spacemit-ort`/`spacemit-runtime` 安装），不包含在运行库中。需要使用其他
+EP 文件时，设置 `FILE2MD_SPACEMIT_EP_LIBRARY`；它必须与程序链接的 ONNX Runtime
+配套。
 
 PDFium 是 PDF 公式渲染的增强依赖，不打包进 Wheel。构建源码时，CMake 会查找系统
 `libpdfium.so`；找不到时从 File2MD 第三方归档下载到：
@@ -92,10 +119,47 @@ export FILE2MD_PDFIUM_LIBRARY=/opt/spacemit/lib/libpdfium.so
 
 ### 2.2 下载模型
 
+`scripts/download_models.sh --check` 可只检查本地模型完整性。检查包含 Layout、
+OCR、公式 encoder/prefill/decode、tokenizer、表格和流程图组件；支持 `.dynq.onnx`
+和 `.onnx` 文件。指定新公式模型时，缺失的组件会报错，不会改用旧目录的模型。
+
+公式模型 `_adaptive` bundle 随模型归档一起分发
+（`MFR/mfr_onnx/unimernet_hf_small_2503_adaptive`），下载脚本和构建都会优先使用它。
+使用 SpacemiT provider（`k3-int8` 预设或 demo 的 `--spacemit`）且未设置任何
+`MINERU_MFR_*` 变量时，File2MD 默认采用与当前 MinerU 服务相同的配置：公式
+全部阶段走 EP（MFR 最多 6 核），版面、OCR、表格等 EP 阶段使用 8 核。等价的
+显式写法如下，`<模型目录>` 为 `FILE2MD_MODEL_DIR`（默认 `~/.cache/models/file2md`）：
+
+```bash
+export MINERU_MFR_SCHEDULING=ep
+export MINERU_MFR_MODEL_DIR=<模型目录>/MFR/mfr_onnx/unimernet_hf_small_2503_adaptive
+export MINERU_MFR_ALL_EP=1
+export MINERU_PARALLEL_MFR=0
+export MINERU_EP_EXCLUSIVE_THREADS=8
+export MINERU_EP_COMPUTE_THREADS=8
+```
+
+需要公式改走 CPU 时设置 `MINERU_MFR_SCHEDULING=cpu`；也可以通过
+`MINERU_MFR_MODEL_DIR` 指向服务方另外提供的公式模型。
+
+使用 SpacemiT provider 时，公式识别按整批 encoder、整批 prefill、逐公式 decode
+分阶段持有 EP 会话，每阶段结束后释放。CPU provider 可以加载同一 bundle 做独立
+对照。`MINERU_MFR_ENCODER_SIZE` 支持 `192x672` 或 `192,672` 格式，尺寸须为 32
+的正整数倍；默认仍为 `192x672`。这里的 `_adaptive` 是模型目录名；
+`MINERU_MFR_SCHEDULING=adaptive` 的按面积调度尚未移植，当前支持 `cpu` 和 `ep`。
+`MINERU_PARALLEL_MFR=0` 与当前 Python 服务的串行全 EP 配置一致；Python 的并行
+MFR 模式会强制公式走 CPU，使用相同模型也可能得到不同的 LaTeX。C++ 当前按上述
+全 EP 配置逐阶段串行执行。
+
+构建时与下载脚本均支持 `FILE2MD_MODEL_URL` 覆盖模型归档地址。归档内的
+`MFR/mfr_onnx/unimernet_hf_small_2503_adaptive` 会作为默认公式目录；如果要从
+别处取公式模型，用 `MINERU_MFR_MODEL_DIR` 显式指定，下载脚本不会用归档里的
+模型去补全这个独立目录。
+
 模型地址：
 
 ```text
-https://archive.spacemit.com/spacemit-ai/model_zoo/file2md/PDF-Extract-Kit-onnx.tar.gz
+https://archive.spacemit.com/spacemit-ai/model_zoo/file2md/PDF-Extract-Kit-onnx-1.tar.gz
 ```
 
 推荐使用组件脚本下载并校验：
@@ -177,7 +241,7 @@ python3 examples/convert_local.py \
 ```
 
 wheel 与 Python ABI、CPU 架构绑定。例如
-`spacemit_file2md-0.1.1-cp314-cp314-linux_riscv64.whl` 只能安装到 Linux
+`spacemit_file2md-0.1.2-cp314-cp314-linux_riscv64.whl` 只能安装到 Linux
 RISC-V 64 的 CPython 3.14 环境。
 
 ## 3. 应用开发
@@ -338,7 +402,7 @@ async def convert(file: UploadFile = File(...)):
 | --- | --- | --- |
 | 首次转换明显更慢 | 首次加载模型和初始化 ONNX Runtime | 启动服务时调用 `preload_models()`，性能评估同时报告冷启动和稳态结果 |
 | 报模型文件不存在 | 模型未下载或目录不正确 | 运行 `scripts/download_models.sh`，或设置 `FILE2MD_MODEL_DIR` |
-| `libspacemit_ep.so.2` 加载失败 | SpacemiT EP 未安装或动态库路径不正确 | 安装端侧运行库，必要时设置 `FILE2MD_SPACEMIT_EP_LIBRARY` |
+| `libspacemit_ep.so.2` 加载失败 | EP 运行库未下载，或与程序链接的 ONNX Runtime 不配套 | 运行 `scripts/download_ep.sh` 后重新配置构建，必要时设置 `FILE2MD_SPACEMIT_EP_LIBRARY` |
 | DOC/PPT 转换失败 | LibreOffice 未安装或无法启动 | 安装 LibreOffice，并确认 `soffice` 可执行 |
 | 网页正文为空 | 页面是 JS 空壳、WAF 挑战页或网络不可达 | 安装 Chromium，检查 DNS/代理；不要把挑战页当作正文 |
 | 网页转换很慢 | 开启了网页图片 OCR，或 Chromium 网络超时 | 普通文章设置 `web_image_ocr=False`，仅对必要图片启用 |
@@ -351,6 +415,7 @@ async def convert(file: UploadFile = File(...)):
 | --- | --- |
 | 0.1.0 | 提供 C++/Python 接口，支持常见文档、图片和网页转 Markdown，以及进度、日志和模型加载回调 |
 | 0.1.1 | 修复 PDF 版面分析、跨栏阅读顺序和正文衔接问题 |
+| 0.1.2 | 与 MinerU 原生流水线逐字节对齐 Markdown 输出；增加图片输入、公式/表格/流程图解析增强 |
 
 发布到 PyPI 前，应同步更新 `pyproject.toml`、`setup.py` 和
 `python/spacemit_file2md/__init__.py` 中的版本号。PyPI 不允许覆盖已发布的同版本
@@ -363,4 +428,37 @@ Python wheel 冒烟测试。
 
 ## 7. License
 
-Apache-2.0，最终以仓库许可证文件为准。
+### 7.1 项目来源与许可
+
+File2MD 的文档解析实现基于 OpenDataLab 的 [MinerU](https://github.com/opendatalab/MinerU)
+项目，经过修改并移植为 C++，由 SpacemiT 开发和维护。
+
+- 上游项目：<https://github.com/opendatalab/MinerU>
+- 对齐的上游版本：`6d60c171`（Markdown 输出逐字节对照的基准版本）
+- MinerU 原有代码及其衍生部分遵循该版本的上游许可证
+  [MinerU Open Source License](docs/licenses/mineru-LICENSE.md)（Apache-2.0 + 附加条款），
+  并保留原作者版权声明；
+- SpacemiT 原创贡献采用 Apache-2.0，全文见 [LICENSE](LICENSE)。
+
+MinerU 许可证的附加条款主要包括：
+
+- 月活跃用户超过 1 亿或月总收入超过 2000 万美元时，需另行取得商业许可；
+- 基于 MinerU 向第三方提供在线服务时，须在产品界面或公开文档的显著位置注明使用了 MinerU。
+
+File2MD 本身是可被调用的组件，不提供 HTTP Server；如果上层应用基于 File2MD
+向第三方提供在线转换服务，应由该应用履行上述署名义务。
+
+### 7.2 模型权重
+
+模型来自 ModelScope 的 [OpenDataLab/PDF-Extract-Kit-1.0](https://www.modelscope.cn/models/OpenDataLab/PDF-Extract-Kit-1.0)，
+该模型仓库声明采用 Apache-2.0。本项目分发的 ONNX 模型是该模型的转换/量化派生版本。
+
+### 7.3 第三方组件
+
+PDFium、Clipper 6.4.2、NumPy、OpenCV 5.0、fastText、Magika 等第三方组件的版权和许可
+声明见 `NOTICE`、`docs/licenses/` 以及 `src/third_party/` 下各组件目录。最终以仓库许可证
+文件为准。
+
+SpacemiT EP、SpeRT 和 ONNX Runtime 不包含在本仓库中，构建时从 File2MD 第三方
+归档下载；ONNX Runtime（MIT）的许可证和第三方声明随运行库一起分发，位于
+`spacemit-ep-2.0.8-a0-file2md/licenses/`。

@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>file2md</name>
-  <version>0.1.1</version>
+  <version>0.1.2</version>
   <description>Document-to-Markdown inference using ONNX Runtime on SpacemiT platforms</description>
   <maintainer email="support@spacemit.com">SpacemiT</maintainer>
   <license>Apache-2.0</license>
@@ -19,5 +19,7 @@
   <exec_depend>libreoffice</exec_depend>
   <exec_depend>chromium</exec_depend>
   <exec_depend>python3-xlrd</exec_depend>
+  <exec_depend>curl</exec_depend>
+  <exec_depend>poppler-utils</exec_depend>
   <export><build_type>cmake</build_type></export>
 </package>

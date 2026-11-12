@@ -79,7 +79,7 @@ struct File2MDConfig {
 
 | 名称 | Provider | 用途 |
 | --- | --- | --- |
-| `k3-int8` | `kSpacemiT` | SpacemiT K3 端侧推理 |
+| `k3-int8` | `kSpacemiT` | SpacemiT K3 端侧推理；EP 阶段 8 核（`intra_op_threads=8`），公式默认全 EP |
 | `cpu` | `kCpu` | CPU 开发和回归测试 |
 
 `model_dir` 默认读取 `FILE2MD_MODEL_DIR`；未设置时使用
@@ -336,7 +336,7 @@ import spacemit_file2md as file2md
 config = file2md.File2MDConfig.preset("k3-int8")
 config.model_dir = "/data/models/file2md"
 config.output_dir = "/tmp/file2md-output"
-config.intra_op_threads = 4
+config.intra_op_threads = 8
 config.cpu_intra_op_threads = 8
 config.pdf_dpi = 144
 config.processing_window_size = 32

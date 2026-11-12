@@ -1,5 +1,9 @@
 #include "models/ocr_geometry.hpp"
 
+// Keep these behavioural checks active in Release builds (the board default).
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <cassert>
 #include <iostream>
 #include <opencv2/imgproc.hpp>

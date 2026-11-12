@@ -1,5 +1,9 @@
 #include "input/web_converter.hpp"
 
+// Keep these behavioural checks active in Release builds (the board default).
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include <cassert>
 
 int main() {

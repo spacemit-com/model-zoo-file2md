@@ -1,0 +1,30 @@
+{
+  "version": "0.9.2.4",
+  "url": "https://files.pythonhosted.org/packages/fc/0e/9defbb9385bcb1104cc1d686a14f7d9fafe5fe43f220cccb00f33d91bb47/fasttext_predict-0.9.2.4.tar.gz",
+  "archive_sha256": "18a6fb0d74c7df9280db1f96cb75d990bfd004fa9d669493ea3dd3d54f84dbc7",
+  "files": {
+    "LICENSE": "d9cfdfdf548c48712f05c67eb76c79e7c9f45cba78db50794b780e3564b85ef7",
+    "src/args.cc": "dea3847e660a2c300ee64c23fcdf787f0761697d40e09518f924a9f46e0ece35",
+    "src/args.h": "9d2c006618d140c71e602ace8078e8a07fc091df548c87f8d51a51df2cbe3063",
+    "src/densematrix.cc": "5bfe6ea45ad109cfa6de8d10168bbd59e4136f0d008c96374f5b637e79302273",
+    "src/densematrix.h": "24f5f0b42c5cbad8f1ea9c06a51fa9d3cbf215c59f8e9f8c1d640456af103547",
+    "src/dictionary.cc": "9ac4dd38da50d7fac96961e0ccb0f20e9a8bc3f76b958e8ad941dad5b662f7b6",
+    "src/dictionary.h": "30942ad2e81a8cda0e41f8ac04e804dd1fc7057c04bbb5f8ce7464b2aabc62e9",
+    "src/fasttext.cc": "f831ff260c1bd1ca0240b689c3fb6554aa25380c1566ba69a4ccf328dde254b3",
+    "src/fasttext.h": "8499d8a229c90055b64efc0c6125228a3755f14aff58c6c96e4f9526e9d0ebb7",
+    "src/loss.cc": "4d4e31ab2286f7db5117ddff77e37c913e02054fcf67fea498132ed17cc6ec48",
+    "src/loss.h": "a71ca45152110029f73601f664717fffc0efc7f8c8a09f5b3d156467827c192a",
+    "src/matrix.cc": "a5f8c58d679a15fb0299996c5997dc4a3ef6dfe526543d3a74842810d53f216d",
+    "src/matrix.h": "980ba140250d0330194987264c8c7fbb4cedcde4420e015e0be0c3c82f2b8dc9",
+    "src/model.cc": "a9088ba3c1a71a980dd4a91284cc01bcd6591a6d1d26c804c7f04469e6d91356",
+    "src/model.h": "7f890bdca10cceb78d05e38472c67604e9335f6b0434a5356479d0a807194fcd",
+    "src/productquantizer.cc": "4112a549ed3ee3e7872a2c8a9335090030a9a4656d942baecfefa7f367bd4d95",
+    "src/productquantizer.h": "f65fac9347efada8e88d91c86ed7ab847d215fba9ff06c502c4ed8964bd39799",
+    "src/quantmatrix.cc": "7f021cbf69bc5aab8a373da62d1bc4493a4adb4b1e0d9cb1dec9e02fb228467b",
+    "src/quantmatrix.h": "c3b29f0960d3212e3929c9abc3d77a2e04b0aed30d12072ec5bbf792284ce5e2",
+    "src/real.h": "064e51f29f457eec18943f1420a51e5e2044e8f9cd683c90e0d22baa9e96218b",
+    "src/utils.h": "51549cb40c0ad816fbbd9d63ba7c62006a777cc0ae60714d2bf1bfe82b34753d",
+    "src/vector.cc": "b410e67f6ed5f775879956cbe75237a2374fc4a6b7cbe9372452e550707c3aa8",
+    "src/vector.h": "4cfa3fe869e1ff932c296c4c943e8d12cff0371fb0d9d3d2e603a1c332cbab89"
+  }
+}

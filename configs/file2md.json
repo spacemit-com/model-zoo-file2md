@@ -3,7 +3,7 @@
   "model_dir": "~/.cache/models/file2md",
   "provider": "spacemit",
   "pdf_dpi": 144,
-  "processing_window_size": 8,
+  "processing_window_size": 64,
   "web": {
     "direct_when_no_content_images": true,
     "content_images_use_pipeline": true

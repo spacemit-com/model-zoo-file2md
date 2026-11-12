@@ -5,6 +5,7 @@
 #include <chrono>
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <nlohmann/json.hpp>
 #include <opencv2/core.hpp>
 #include <string>
@@ -47,16 +48,27 @@ struct LayoutRegion {
   int order = 0;
 };
 
+struct NativePostOcr {
+  cv::Mat crop;
+  std::string fallback_text;
+  float fallback_confidence = 1;
+};
+
 struct TextLine {
   struct Fragment {
     std::string text;
     BBox bbox;
+    std::string type = "text";
+    std::shared_ptr<NativePostOcr> post_ocr;
   };
   std::string text;
   float confidence = 0;
   BBox bbox;
   std::vector<Fragment> fragments;
   bool vertical = false;
+  bool list_start = false;
+  std::string type = "text";
+  std::shared_ptr<NativePostOcr> post_ocr;
 };
 
 struct DocumentBlock {
@@ -65,12 +77,16 @@ struct DocumentBlock {
   int order = 0;
   std::string text;
   std::string latex;
+  std::string code_language;
+  std::string reference_text_type;
   std::string formula_number;
   std::string table_markdown;
   std::string mermaid;
   std::string image_path;
   int heading_level = 0;
   bool cross_page = false;
+  std::vector<TextLine> source_lines;
+  std::vector<DocumentBlock> visual_children;
 };
 
 struct PageIR {
@@ -79,6 +95,9 @@ struct PageIR {
   int height = 0;
   std::vector<DocumentBlock> blocks;
   SpacemiT::PageMetrics metrics;
+  bool reference_layout = false;
+  double reference_scale = 1;
+  int reference_height = 0;
 };
 
 struct DocumentIR {

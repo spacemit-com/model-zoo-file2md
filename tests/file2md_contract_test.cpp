@@ -43,12 +43,17 @@ int main() {
   std::ofstream(root / "sample.txt") << "first paragraph\n\nsecond paragraph\n";
   std::ofstream(root / "second.txt") << "batch document\n";
   const auto ep_config = SpacemiT::File2MDConfig::Preset("k3-int8");
+  if(ep_config.processing_window_size!=64)
+    throw std::runtime_error("EP preset must match the reference 64-page inference window");
   assert(ep_config.provider == SpacemiT::File2MDProvider::kSpacemiT &&
-         ep_config.intra_op_threads == 4 &&
+         ep_config.intra_op_threads == 8 &&
          ep_config.cpu_intra_op_threads == 8 &&
-         ep_config.processing_window_size == 32);
+         ep_config.processing_window_size == 64);
   auto config = SpacemiT::File2MDConfig::Preset("cpu");
-  assert(config.intra_op_threads == 8 && config.cpu_intra_op_threads == 8);
+  if(config.processing_window_size!=64)
+    throw std::runtime_error("CPU preset must match the reference 64-page inference window");
+  assert(config.intra_op_threads == 8 && config.cpu_intra_op_threads == 8 &&
+         config.processing_window_size == 64);
   config.model_dir = "/not-required-for-direct-inputs";
   config.output_dir = (root / "output").string();
   SpacemiT::File2MDEngine engine(config);

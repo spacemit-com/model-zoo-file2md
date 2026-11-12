@@ -1,3 +1,7 @@
+// Ported from OpenDataLab MinerU (https://github.com/opendatalab/MinerU),
+// revision 6d60c171. Modified and translated to C++ by SpacemiT.
+// See NOTICE and docs/licenses/mineru-LICENSE.md for the upstream license.
+
 #include "backends/file2md_backend.hpp"
 #include "file2md_service.h"
 
@@ -94,6 +98,10 @@ std::vector<PageMetrics> DocumentResult::GetPageMetrics() const {
 
 File2MDConfig File2MDConfig::Preset(const std::string &name) {
   File2MDConfig c;
+  // Padding and dynamic quantization depend on the crops in each inference
+  // window. Match MinerU's default before packing OCR batches; the public
+  // struct's frozen initializer remains available to explicit configurations.
+  c.processing_window_size = 64;
   const char *root = std::getenv("FILE2MD_MODEL_DIR");
   if (root && *root) {
     c.model_dir = root;
@@ -103,11 +111,13 @@ File2MDConfig File2MDConfig::Preset(const std::string &name) {
     c.model_dir = ".cache/models/file2md/k3-int8";
   }
   if (name == "k3-int8") {
+    // Validated K3 service configuration: every EP stage uses the 8 AI cores
+    // (MFR stays capped at 6 in formula_model.cpp). MINERU_EP_EXCLUSIVE_THREADS
+    // and MINERU_EP_COMPUTE_THREADS still override the EP width.
     c.provider = File2MDProvider::kSpacemiT;
-    c.intra_op_threads = 4;
+    c.intra_op_threads = 8;
     c.cpu_intra_op_threads = 8;
     c.pdf_dpi = 144;
-    c.processing_window_size = 32;
   } else if (name == "cpu") {
     c.provider = File2MDProvider::kCpu;
     c.intra_op_threads = 8;

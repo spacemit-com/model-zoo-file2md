@@ -14,7 +14,8 @@ public:
     FlowchartModel(const std::string& model_root, SpacemiT::File2MDProvider provider, int threads);
     ~FlowchartModel();
     std::string Predict(const cv::Mat& rgb, const std::vector<TextLine>& text_lines);
-    std::string PredictLazy(const cv::Mat& rgb, const std::function<std::vector<TextLine>()>& text_provider);
+    std::string PredictLazy(const cv::Mat& rgb, const std::function<std::vector<TextLine>()>& text_provider,
+        const std::function<std::vector<TextLine>(const cv::Mat&)>& node_text_provider = {});
 private:
     struct Impl;
     std::unique_ptr<Impl> impl_;

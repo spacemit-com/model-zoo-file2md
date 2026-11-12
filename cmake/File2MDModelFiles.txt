@@ -1,0 +1,22 @@
+# One required artifact per line; alternatives are separated by |.
+# @MFR@ is the selected formula bundle, which can be outside the model root.
+Layout/layout_onnx/detector.dynq.onnx|Layout/layout_onnx/detector.onnx
+Layout/layout_onnx/reading_order.dynq.onnx|Layout/layout_onnx/reading_order.onnx
+Layout/layout_onnx/config.json
+Layout/layout_onnx/preprocessor_config.json
+OCR/paddleocr_onnx/ch_PP-OCRv6_small_det_infer.dynq.onnx|OCR/paddleocr_onnx/ch_PP-OCRv6_small_det_infer.onnx
+OCR/paddleocr_onnx/ch_PP-OCRv6_small_rec_infer.dynq.onnx|OCR/paddleocr_onnx/ch_PP-OCRv6_small_rec_infer.onnx
+OCR/paddleocr_onnx/dict/ppocrv6_dict.txt
+@MFR@/encoder.dynq.onnx|@MFR@/encoder.onnx
+@MFR@/decoder_prefill.dynq.onnx|@MFR@/decoder_prefill.onnx
+@MFR@/decoder_decode.dynq.onnx|@MFR@/decoder_decode.onnx
+@MFR@/config.json
+@MFR@/generation_config.json
+@MFR@/tokenizer.json
+@MFR@/tokenizer_config.json
+@MFR@/special_tokens_map.json
+TabCls/paddle_table_cls/PP-LCNet_x1_0_table_cls.dynq.onnx|TabCls/paddle_table_cls/PP-LCNet_x1_0_table_cls.onnx
+TabRec/RtdetrTable/rtdetr_l_wired.dynq.onnx|TabRec/RtdetrTable/rtdetr_l_wired.onnx
+TabRec/RtdetrTable/rtdetr_l_wireless.dynq.onnx|TabRec/RtdetrTable/rtdetr_l_wireless.onnx
+flowchart/node_det/fc_20250513_22classes.dynq.onnx|flowchart/node_det/fc_20250513_22classes.onnx
+flowchart/line_det/mobilev2_mlsd_large_512_bsize24.dynq.onnx|flowchart/line_det/mobilev2_mlsd_large_512_bsize24.onnx

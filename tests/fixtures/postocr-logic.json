@@ -1,0 +1,426 @@
+{
+  "pages": [
+    {
+      "page_idx": 0,
+      "preproc_blocks": [
+        {
+          "type": "text",
+          "bbox": [
+            0,
+            0,
+            300,
+            100
+          ],
+          "lines": [
+            {
+              "bbox": [
+                10,
+                0,
+                18,
+                10
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    10,
+                    0,
+                    18,
+                    10
+                  ],
+                  "marker": 1
+                }
+              ]
+            },
+            {
+              "bbox": [
+                20,
+                20,
+                28,
+                30
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    20,
+                    20,
+                    28,
+                    30
+                  ],
+                  "marker": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "blocks": [
+            {
+              "type": "caption",
+              "bbox": [
+                0,
+                0,
+                300,
+                100
+              ],
+              "lines": [
+                {
+                  "bbox": [
+                    30,
+                    0,
+                    38,
+                    10
+                  ],
+                  "spans": [
+                    {
+                      "type": "text",
+                      "content": "",
+                      "bbox": [
+                        30,
+                        0,
+                        38,
+                        10
+                      ],
+                      "marker": 3,
+                      "_post_ocr_fallback_content": "original_3",
+                      "_post_ocr_fallback_score": 0.8,
+                      "_post_ocr_reason": "private_use_text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "bbox": [
+                0,
+                0,
+                300,
+                100
+              ],
+              "lines": [
+                {
+                  "bbox": [
+                    40,
+                    0,
+                    48,
+                    10
+                  ],
+                  "spans": [
+                    {
+                      "type": "text",
+                      "content": "",
+                      "bbox": [
+                        40,
+                        0,
+                        48,
+                        10
+                      ],
+                      "marker": 4
+                    }
+                  ]
+                },
+                {
+                  "bbox": [
+                    50,
+                    20,
+                    58,
+                    30
+                  ],
+                  "spans": [
+                    {
+                      "type": "text",
+                      "content": "",
+                      "bbox": [
+                        50,
+                        20,
+                        58,
+                        30
+                      ],
+                      "marker": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "discarded_blocks": [
+        {
+          "type": "header",
+          "bbox": [
+            0,
+            0,
+            300,
+            100
+          ],
+          "lines": [
+            {
+              "bbox": [
+                60,
+                0,
+                68,
+                10
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    60,
+                    0,
+                    68,
+                    10
+                  ],
+                  "marker": 6,
+                  "_post_ocr_fallback_content": "original_6",
+                  "_post_ocr_fallback_score": 0.8,
+                  "_post_ocr_reason": "private_use_text"
+                }
+              ]
+            },
+            {
+              "bbox": [
+                70,
+                20,
+                78,
+                30
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    70,
+                    20,
+                    78,
+                    30
+                  ],
+                  "marker": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "preproc_blocks": [
+        {
+          "type": "text",
+          "bbox": [
+            0,
+            0,
+            300,
+            100
+          ],
+          "lines": [
+            {
+              "bbox": [
+                80,
+                0,
+                88,
+                10
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    80,
+                    0,
+                    88,
+                    10
+                  ],
+                  "marker": 8
+                }
+              ]
+            },
+            {
+              "bbox": [
+                90,
+                20,
+                98,
+                30
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    90,
+                    20,
+                    98,
+                    30
+                  ],
+                  "marker": 9,
+                  "_post_ocr_fallback_content": "original_9",
+                  "_post_ocr_fallback_score": 0.8,
+                  "_post_ocr_reason": "private_use_text"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "discarded_blocks": [
+        {
+          "type": "footer",
+          "bbox": [
+            0,
+            0,
+            300,
+            100
+          ],
+          "lines": [
+            {
+              "bbox": [
+                100,
+                0,
+                108,
+                10
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "",
+                  "bbox": [
+                    100,
+                    0,
+                    108,
+                    10
+                  ],
+                  "marker": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "predictions": [
+    [
+      "recognized_1",
+      0.5
+    ],
+    [
+      "recognized_2",
+      0.501
+    ],
+    [
+      "recognized_3",
+      1.0
+    ],
+    [
+      "recognized_4",
+      0.499
+    ],
+    [
+      "recognized_5",
+      0.5
+    ],
+    [
+      "recognized_6",
+      0.501
+    ],
+    [
+      "recognized_7",
+      1.0
+    ],
+    [
+      "recognized_8",
+      0.499
+    ],
+    [
+      "recognized_9",
+      0.5
+    ],
+    [
+      "recognized_10",
+      0.501
+    ]
+  ],
+  "expected": [
+    {
+      "markers": [
+        1,
+        2
+      ],
+      "contents": [
+        "",
+        "recognized_2"
+      ],
+      "text": "recognized_2"
+    },
+    {
+      "markers": [
+        3
+      ],
+      "contents": [
+        "recognized_3"
+      ],
+      "text": "recognized_3"
+    },
+    {
+      "markers": [
+        4,
+        5
+      ],
+      "contents": [
+        "",
+        ""
+      ],
+      "text": ""
+    },
+    {
+      "markers": [
+        6,
+        7
+      ],
+      "contents": [
+        "recognized_6",
+        "recognized_7"
+      ],
+      "text": "recognized_6 recognized_7"
+    },
+    {
+      "markers": [
+        8,
+        9
+      ],
+      "contents": [
+        "",
+        "original_9"
+      ],
+      "text": "original_9"
+    },
+    {
+      "markers": [
+        10
+      ],
+      "contents": [
+        "recognized_10"
+      ],
+      "text": "recognized_10"
+    }
+  ]
+}

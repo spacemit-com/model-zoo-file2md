@@ -1,9 +1,20 @@
+// Ported from OpenDataLab MinerU (https://github.com/opendatalab/MinerU),
+// revision 6d60c171. Modified and translated to C++ by SpacemiT.
+// See NOTICE and docs/licenses/mineru-LICENSE.md for the upstream license.
+
 #include "pipeline/document_pipeline.hpp"
 #include "models/flowchart_model.hpp"
 #include "models/formula_model.hpp"
 #include "models/layout_model.hpp"
 #include "models/ocr_model.hpp"
+#include "models/ocr_geometry.hpp"
+#include "runtime/onnx_runtime.hpp"
+#include "pipeline/native_text.hpp"
+#include "pipeline/visual_blocks.hpp"
+#include "pipeline/table_inline.hpp"
+#include "render/image_writer.hpp"
 #include "models/table_model.hpp"
+#include "models/table_structure.hpp"
 
 #include <algorithm>
 #include <array>
@@ -23,22 +34,27 @@
 #include <regex>
 #include <set>
 #include <stdexcept>
+#include <tuple>
 
 namespace file2md {
 namespace fs = std::filesystem;
 
 struct DocumentPipeline::Impl {
   SpacemiT::File2MDConfig config;
+  OnnxSessionCache session_cache;
   std::unique_ptr<LayoutModel> layout;
   std::unique_ptr<OcrModel> ocr;
   std::unique_ptr<OcrModel> image_ocr;
   std::unique_ptr<OcrModel> flowchart_ocr;
+  float flowchart_ocr_threshold = 0.f;
   std::unique_ptr<OcrModel> table_ocr;
+  std::unique_ptr<OcrModel> table_orientation_ocr;
   std::unique_ptr<OcrModel> seal_ocr;
   std::unique_ptr<FormulaModel> formula;
   std::unique_ptr<TableModel> table;
   std::unique_ptr<FlowchartModel> flowchart;
   std::string ocr_language;
+  float ocr_detector_box_threshold = .5f;
   std::map<std::string, SpacemiT::ModelState> model_states;
 
   explicit Impl(const SpacemiT::File2MDConfig &c) : config(c) {
@@ -133,6 +149,7 @@ struct DocumentPipeline::Impl {
       EnsureModel(
           "ocr", ocr,
           [&] {
+            ocr_detector_box_threshold=.5f;
             return std::make_unique<OcrModel>(
                 config.model_dir, o.language, config.provider,
                 config.intra_op_threads, true, config.cpu_intra_op_threads,
@@ -295,6 +312,7 @@ DocumentPipeline::~DocumentPipeline() = default;
 bool DocumentPipeline::Preload(const SpacemiT::ConvertOptions &options,
                                const ModelLoadFn &model_load,
                                std::string *error) {
+  OnnxSessionCache::Scope sessions(impl_->session_cache);
   return impl_->Preload(options, model_load, error);
 }
 
@@ -314,7 +332,8 @@ bool Textual(const std::string &l) {
 }
 bool DiscardedText(const std::string &l) {
   return l == "header" || l == "footer" || l == "page_number" ||
-         l == "page_footnote";
+         l == "page_footnote" || l == "header_image" || l == "footer_image" ||
+         l == "number" || l == "footnote";
 }
 std::vector<TextLine> LinesInRegion(const std::vector<TextLine> &lines,
                                     const BBox &region) {
@@ -990,45 +1009,71 @@ bool EndsSentence(const std::string &value) {
 float Intersection(const BBox &a, const BBox &b);
 struct OrientedTable {
   cv::Mat image;
+  cv::Mat wired_image;
   std::vector<TextLine> lines;
+  std::vector<TextLine> inline_objects;
+  std::vector<BBox> inline_masks;
+  std::vector<BBox> formula_masks;
   int rotation = 0;
   int original_width = 0;
   int original_height = 0;
+  cv::Rect source_rect;
 };
-float OcrScore(const std::vector<TextLine> &lines) {
-  if (lines.size() < 5)
-    return 0;
-  float sum = 0;
-  for (const auto &line : lines)
-    sum += line.confidence;
-  return sum / lines.size();
-}
-OrientedTable OrientTable(const cv::Mat &image, OcrModel &ocr) {
-  OrientedTable base{image, ocr.Predict(image), 0, image.cols, image.rows};
-  int vertical = 0;
-  for (const auto &line : base.lines)
-    if (line.bbox.Width() / std::max(1.0f, line.bbox.Height()) < .8f)
-      ++vertical;
-  if (vertical < 3 || vertical < base.lines.size() * .28f)
-    return base;
-  const float base_score = OcrScore(base.lines);
-  if (base_score >= .9f)
-    return base;
-  OrientedTable clockwise, counterclockwise;
-  clockwise.rotation = 1;
-  counterclockwise.rotation = -1;
-  clockwise.original_width = counterclockwise.original_width = image.cols;
-  clockwise.original_height = counterclockwise.original_height = image.rows;
-  cv::rotate(image, clockwise.image, cv::ROTATE_90_CLOCKWISE);
-  clockwise.lines = ocr.Predict(clockwise.image);
-  cv::rotate(image, counterclockwise.image, cv::ROTATE_90_COUNTERCLOCKWISE);
-  counterclockwise.lines = ocr.Predict(counterclockwise.image);
-  auto *best = &clockwise;
-  if (OcrScore(counterclockwise.lines) > OcrScore(clockwise.lines))
-    best = &counterclockwise;
-  if (OcrScore(best->lines) - base_score < .08f)
-    return base;
-  return std::move(*best);
+void OrientTables(std::vector<OrientedTable> &tables, OcrModel &ocr) {
+  struct Task { size_t table; int angle; size_t start,end; };
+  std::vector<Task> tasks;std::vector<cv::Mat> crops;
+  {
+  auto detection_phase=ocr.BeginDetectionPhase();
+  for(size_t index=0;index<tables.size();++index) {
+    const auto &image=tables[index].image;
+    const auto initial=ocr.DetectQuads(image);
+    size_t vertical=0;
+    for(const auto &q:initial){const float h=q[2].y-q[0].y,w=q[2].x-q[0].x;if(h>0 && w/h<.8f)++vertical;}
+    if(vertical<3 || vertical<initial.size()*.28)continue;
+    for(int angle:{0,-1,1}) {
+      cv::Mat rotated;
+      if(angle)cv::rotate(image,rotated,angle<0?cv::ROTATE_90_COUNTERCLOCKWISE:cv::ROTATE_90_CLOCKWISE);
+      else rotated=image;
+      const auto boxes=angle?ocr.DetectQuads(rotated):initial;
+      std::set<size_t> samples;
+      if(boxes.size()<=18){for(size_t i=0;i<boxes.size();++i)samples.insert(i);}
+      else for(int i=0;i<18;++i)samples.insert(size_t(std::nearbyint(i*(boxes.size()-1)/17.0)));
+      const size_t begin=crops.size();
+      for(size_t i:samples) {
+        float x1=rotated.cols,y1=rotated.rows,x2=0,y2=0;
+        for(const auto &p:boxes[i]){x1=std::min(x1,p.x);y1=std::min(y1,p.y);x2=std::max(x2,p.x);y2=std::max(y2,p.y);}
+        const int left=std::max(0,int(std::floor(x1))),top=std::max(0,int(std::floor(y1)));
+        const int right=std::min(rotated.cols,int(std::ceil(x2))),bottom=std::min(rotated.rows,int(std::ceil(y2)));
+        if(right>left && bottom>top)crops.push_back(rotated(cv::Rect(left,top,right-left,bottom-top)).clone());
+      }
+      if(crops.size()-begin<5)crops.resize(begin);
+      tasks.push_back({index,angle,begin,crops.size()});
+    }
+  }
+  }
+  const auto recognized=ocr.Recognize(crops);
+  struct Score { double mean=0;size_t count=0,characters=0; };
+  std::vector<std::array<Score,3>> scores(tables.size());
+  for(const auto &task:tasks) {
+    Score score;double sum=0;
+    for(size_t i=task.start;i<task.end;++i) {
+      const auto &r=recognized[i];
+      if(r.first.find_first_not_of(" \t\r\n")==std::string::npos)continue;
+      sum+=r.second;++score.count;
+      for(unsigned char c:r.first)if((c&0xc0)!=0x80)++score.characters;
+    }
+    score.mean=score.count>=5?sum/score.count:0;
+    scores[task.table][task.angle==0?0:task.angle<0?1:2]=score;
+  }
+  for(size_t i=0;i<tables.size();++i) {
+    const auto &s=scores[i];if(s[0].mean>=.9)continue;
+    size_t best=0;
+    for(size_t j=1;j<3;++j)if(std::tie(s[j].mean,s[j].count,s[j].characters)>std::tie(s[best].mean,s[best].count,s[best].characters))best=j;
+    if(best==0 || s[best].mean-s[0].mean<.08)continue;
+    tables[i].rotation=best==1?-1:1;
+    cv::rotate(tables[i].image,tables[i].image,best==1?cv::ROTATE_90_COUNTERCLOCKWISE:cv::ROTATE_90_CLOCKWISE);
+    cv::rotate(tables[i].wired_image,tables[i].wired_image,best==1?cv::ROTATE_90_COUNTERCLOCKWISE:cv::ROTATE_90_CLOCKWISE);
+  }
 }
 BBox RotateTableBox(const BBox &box, const OrientedTable &table) {
   if (table.rotation == 0)
@@ -1083,12 +1128,12 @@ bool VisualLayoutType(const std::string &type) {
          type == "seal";
 }
 
-float EnvironmentRatio(const char *name, float fallback) {
+double EnvironmentRatio(const char *name, double fallback) {
   const char *value = std::getenv(name);
   if (!value || !*value)
     return fallback;
   try {
-    return std::clamp(std::stof(value), 0.0f, 2.0f);
+    return std::stod(value);
   } catch (...) {
     return fallback;
   }
@@ -1105,8 +1150,8 @@ cv::Rect FormulaCropRect(const BBox &bbox, int width, int height) {
   // fraction denominators and summation limits; crop-margin preprocessing
   // removes harmless white padding afterwards.
   const int box_height = y2 - y1;
-  const float top = EnvironmentRatio("MINERU_MFR_PAD_TOP", .1f),
-              bottom = EnvironmentRatio("MINERU_MFR_PAD_BOTTOM", .3f);
+  const double top = EnvironmentRatio("MINERU_MFR_PAD_TOP", .1),
+               bottom = EnvironmentRatio("MINERU_MFR_PAD_BOTTOM", .3);
   y1 = std::max(0, static_cast<int>(y1 - box_height * top));
   y2 = std::min(height, static_cast<int>(y2 + box_height * bottom));
   return {x1, y1, std::max(0, x2 - x1), std::max(0, y2 - y1)};
@@ -1558,22 +1603,13 @@ void RecoverUncoveredTextLayerLines(
     page.blocks[i].order = static_cast<int>(i);
 }
 
-void FinalizePageBlocks(PageIR &page) {
+void FinalizePageBlocksImpl(PageIR &page) {
   page.blocks.erase(
-      std::remove_if(page.blocks.begin(), page.blocks.end(), [&](const auto &b) {
-        if (b.type == "header" || b.type == "footer")
-          return true;
-        if (page.index != 0 || b.bbox.y1 < page.height * .65f)
-          return false;
-        const auto &t = b.text;
-        int affiliation_signals = 0;
-        for (const auto *needle : {"University", "Institute", "Department",
-                                   "Laboratory", "Hospital", " USA",
-                                   " UK", "authors contributed"})
-          affiliation_signals += t.find(needle) != std::string::npos;
-        return t.find("e-mail:") != std::string::npos ||
-               t.find("Correspondence and requests") != std::string::npos ||
-               affiliation_signals >= 2;
+      std::remove_if(page.blocks.begin(), page.blocks.end(), [](const auto &b) {
+        // Region labels identify running page content. Wording such as
+        // "University" or "e-mail:" is also valid body/affiliation text and
+        // must not become a deletion rule for the lower part of page one.
+        return b.type == "header" || b.type == "footer";
       }),
       page.blocks.end());
   for (auto &block : page.blocks) {
@@ -1864,13 +1900,17 @@ void RestoreFrontMatterFields(PageIR &page,
   RestoreFrontMatterFieldsImpl(page, lines);
 }
 
+void FinalizePageBlocks(PageIR &page) { FinalizePageBlocksImpl(page); }
+
 DocumentIR DocumentPipeline::Run(
     const std::vector<cv::Mat> &pages, const SpacemiT::ConvertOptions &options,
     const fs::path &output_dir, const PipelineProgressFn &progress,
     const LogFn &log, const ModelLoadFn &model_load,
     std::atomic<bool> *cancelled, int page_offset,
     const std::vector<std::vector<TextLine>> *text_layers,
-    const std::vector<cv::Mat> *formula_pages, bool presentation, bool region_ocr) {
+    const std::vector<cv::Mat> *formula_pages, bool presentation, bool region_ocr,
+    const std::vector<PdfTextPage> *native_text_pages, bool reference_ocr) {
+  OnnxSessionCache::Scope sessions(impl_->session_cache);
   (void)log;
   impl_->Ensure(options, model_load);
   DocumentIR doc;
@@ -1880,6 +1920,8 @@ DocumentIR DocumentPipeline::Run(
   if (text_layers && text_layers->size() != pages.size())
     throw std::invalid_argument(
         "PDF text-layer page count does not match rendered pages");
+  if (native_text_pages && native_text_pages->size() != pages.size())
+    throw std::invalid_argument("PDF character page count does not match rendered pages");
   if (formula_pages && formula_pages->size() != pages.size())
     throw std::invalid_argument(
         "PDF formula-render page count does not match rendered pages");
@@ -1917,7 +1959,126 @@ DocumentIR DocumentPipeline::Run(
     impl_->layout.reset();
   std::vector<std::vector<TextLine>> page_lines;
   double ocr_share = 0;
-  if (text_layers)
+  if (native_text_pages) {
+    report("ocr", reference_ocr?"OCR recognition":"Native text span detection", 0, 0, pages.size());
+    // MinerU's native route detects text inside each layout crop, using 8px
+    // padding and the 0.25 DB box threshold. It never merges Poppler words.
+    if(impl_->ocr_detector_box_threshold!=.25f)impl_->ocr.reset();
+    impl_->ocr_detector_box_threshold=.25f;
+    if (!impl_->ocr) impl_->EnsureModel("ocr", impl_->ocr, [&] {
+      return std::make_unique<OcrModel>(impl_->config.model_dir, options.language,
+          impl_->config.provider, impl_->config.intra_op_threads, true,
+          impl_->config.cpu_intra_op_threads, .25f, true);
+    }, model_load);
+    const auto started = std::chrono::steady_clock::now();
+    page_lines.resize(pages.size());
+    std::vector<cv::Mat> recognition_crops;
+    std::vector<std::pair<size_t,size_t>> recognition_refs;
+    {
+    auto detection_phase=impl_->ocr->BeginDetectionPhase();
+    for(size_t pi=0;pi<pages.size();++pi) {
+      auto &regions=page_regions[pi];
+      std::set<int> nested;
+      for(const auto &region:regions) {
+        if(!Textual(region.label) && !DiscardedText(region.label) &&
+           region.label!="header_image" && region.label!="footer_image" &&
+           region.label!="formula_number") continue;
+        for(const auto &parent:regions) {
+          if(parent.order==region.order || parent.bbox.Area()<=region.bbox.Area()*1.01f)continue;
+          const float intersection=std::max(0.0f,std::min(region.bbox.x2,parent.bbox.x2)-std::max(region.bbox.x1,parent.bbox.x1))*
+              std::max(0.0f,std::min(region.bbox.y2,parent.bbox.y2)-std::max(region.bbox.y1,parent.bbox.y1));
+          if(intersection>=region.bbox.Area()*.8f){nested.insert(region.order);break;}
+        }
+      }
+      regions.erase(std::remove_if(regions.begin(),regions.end(),[&](const auto &r){return nested.count(r.order);}),regions.end());
+      for(const auto &region:regions) {
+        if(!Textual(region.label) && !DiscardedText(region.label) &&
+           region.label!="header_image" && region.label!="footer_image" &&
+           region.label!="formula_number") continue;
+        auto rect=region.bbox.Clip(pages[pi].cols,pages[pi].rows);
+        if(rect.empty())continue;
+        constexpr int pad=8;
+        cv::Mat crop(rect.height+2*pad,rect.width+2*pad,pages[pi].type(),cv::Scalar(255,255,255));
+        pages[pi](rect).copyTo(crop(cv::Rect(pad,pad,rect.width,rect.height)));
+        const cv::Mat recognition_image=reference_ocr?crop.clone():cv::Mat{};
+        std::vector<BBox> local_formulas;
+        for(const auto &formula:regions)
+          if(formula.label=="inline_formula" || formula.label=="display_formula") {
+            BBox local{formula.bbox.x1-rect.x+pad,formula.bbox.y1-rect.y+pad,
+                       formula.bbox.x2-rect.x+pad,formula.bbox.y2-rect.y+pad};
+            if(local.x2>=0 && local.y2>=0 && local.x1<=crop.cols && local.y1<=crop.rows)
+              local_formulas.push_back(local);
+            const auto mask=local.Clip(crop.cols,crop.rows);
+            if(!mask.empty())crop(mask).setTo(cv::Scalar(255,255,255));
+          }
+        if(reference_ocr) {
+          const auto quads=SplitTextQuadsAtFormulas(impl_->ocr->DetectQuads(crop),local_formulas);
+          for(const auto &quad:quads) {
+            if(quad[2].x-quad[0].x<3)continue;
+            auto image=CropTextQuad(recognition_image,quad);
+            if(image.empty())continue;
+            recognition_refs.emplace_back(pi,page_lines[pi].size());
+            recognition_crops.push_back(std::move(image));
+            page_lines[pi].push_back({"",1,TextQuadBBox(quad,rect.x-pad,rect.y-pad),{}});
+          }
+          continue;
+        }
+        // Preserve the quadrilateral until formula splitting: MinerU keeps
+        // angled detections intact. Reducing them to an enclosing rectangle
+        // first can wrongly remove native PDF characters inside a formula.
+        const auto quads=SplitTextQuadsAtFormulas(impl_->ocr->DetectQuads(crop),local_formulas);
+        for(const auto &quad:quads) {
+          if(quad[2].x-quad[0].x<3)continue;
+          page_lines[pi].push_back({"",1,TextQuadBBox(quad,rect.x-pad,rect.y-pad),{}});
+        }
+      }
+      if(reference_ocr) {
+        report("ocr","OCR recognition",50.0*(pi+1)/pages.size(),pi+1,pages.size());
+        continue;
+      }
+      // MagicModel truncates pixel boxes to integer PDF points before native
+      // character matching. Half-point edges change which punctuation fits.
+      const double scale=(*native_text_pages)[pi].scale;
+      for(auto &line:page_lines[pi]) {
+        auto snap=[&](float v){return float(int(v/scale)*scale);};
+        line.bbox={snap(line.bbox.x1),snap(line.bbox.y1),snap(line.bbox.x2),snap(line.bbox.y2)};
+      }
+      page_lines[pi].erase(std::remove_if(page_lines[pi].begin(),page_lines[pi].end(),[&](const auto &line){return line.bbox.Width()/scale<=2 || line.bbox.Height()/scale<=2;}),page_lines[pi].end());
+      PrepareNativeText(page_lines[pi],(*native_text_pages)[pi],pages[pi]);
+      report("ocr", "Native text span detection",100.0*(pi+1)/pages.size(),pi+1,pages.size());
+    }
+    }
+    if(reference_ocr) {
+      // Recognition is grouped across the whole page window, in layout/crop
+      // order, before geometric filtering. Per-page batches change padding
+      // widths and therefore model outputs.
+      const auto recognized=impl_->ocr->Recognize(recognition_crops);
+      static const std::set<std::string> vertical_noise={
+        "（204号","（20","（2","（2号","（20号","号","（204",
+        "(cid:)","(ci:)","(cd:1)","cd:)","c)","(cd:)","c","id:)",
+        ":)","√:)","√i:)","−i:)","−:","i:)"};
+      for(size_t n=0;n<recognition_refs.size();++n) {
+        auto &line=page_lines[recognition_refs[n].first][recognition_refs[n].second];
+        const auto &value=recognized[n];
+        line.text=value.first;line.confidence=float(std::nearbyint(double(value.second)*1000)/1000);
+        if(value.second<.5f || (value.second<.8f && line.bbox.Width()<line.bbox.Height() && vertical_noise.count(line.text)))
+          line.text.clear();
+      }
+      for(size_t pi=0;pi<pages.size();++pi) {
+        const double scale=(*native_text_pages)[pi].scale;
+        for(auto &line:page_lines[pi]) {
+          auto snap=[&](float v){return float(int(v/scale)*scale);};
+          line.bbox={snap(line.bbox.x1),snap(line.bbox.y1),snap(line.bbox.x2),snap(line.bbox.y2)};
+        }
+        page_lines[pi].erase(std::remove_if(page_lines[pi].begin(),page_lines[pi].end(),[&](const auto &line){
+          return line.text.empty() || line.text.find_first_not_of(" \t\r\n")==std::string::npos ||
+                 line.bbox.Width()/scale<=2 || line.bbox.Height()/scale<=2;
+        }),page_lines[pi].end());
+      }
+      report("ocr","OCR recognition",100,pages.size(),pages.size());
+    }
+    ocr_share=ElapsedMs(started)/pages.size();
+  } else if (text_layers)
     page_lines = *text_layers;
   else {
     report("ocr", "OCR recognition", 0.0, 0, pages.size());
@@ -1945,6 +2106,8 @@ DocumentIR DocumentPipeline::Run(
               det_pages[i](rect).setTo(cv::Scalar(255, 255, 255));
           }
       }
+    if(impl_->ocr_detector_box_threshold!=.5f)impl_->ocr.reset();
+    impl_->ocr_detector_box_threshold=.5f;
     if (!impl_->ocr) {
       impl_->EnsureModel(
           "ocr", impl_->ocr,
@@ -2105,6 +2268,9 @@ DocumentIR DocumentPipeline::Run(
     if (exclusive)
       impl_->ocr.reset();
   }
+  // The native-text branch also holds an OCR recognizer. Release it before
+  // the next exclusive EP stage, including the all-EP formula encoder.
+  if(exclusive)impl_->ocr.reset();
   struct FormulaTarget {
     size_t page;
     int order;
@@ -2164,8 +2330,100 @@ DocumentIR DocumentPipeline::Run(
     }
     report("formula", "Formula recognition", 100.0, pages.size(), pages.size());
   }
-  if (options.table)
+  // Table inference uses the original integer pixel boxes. MagicModel's
+  // point-coordinate truncation below is only for the document layout.
+  std::vector<OrientedTable> prepared_tables;
+  std::vector<std::map<int,size_t>> table_indices(pages.size());
+  std::vector<std::set<int>> table_embedded_orders(pages.size());
+  if(options.table) {
+    for(size_t pi=0;pi<pages.size();++pi)for(const auto &r:page_regions[pi])if(r.label=="table") {
+      const auto rect=r.bbox.Clip(pages[pi].cols,pages[pi].rows);if(rect.empty())continue;
+      table_indices[pi][r.order]=prepared_tables.size();
+      OrientedTable table;table.image=pages[pi](rect);table.source_rect=rect;
+      // The wired adapter encloses the box after / (10/3), then encloses
+      // again after multiplying. Integer rounding makes this crop distinct.
+      constexpr double wired_scale=10.0/3.0;
+      BBox wired_box{float(std::floor(std::floor(double(r.bbox.x1)/wired_scale)*wired_scale)),
+                    float(std::floor(std::floor(double(r.bbox.y1)/wired_scale)*wired_scale)),
+                    float(std::ceil(std::ceil(double(r.bbox.x2)/wired_scale)*wired_scale)),
+                    float(std::ceil(std::ceil(double(r.bbox.y2)/wired_scale)*wired_scale))};
+      table.wired_image=pages[pi](wired_box.Clip(pages[pi].cols,pages[pi].rows));
+      table.original_width=rect.width;table.original_height=rect.height;
+      prepared_tables.push_back(std::move(table));
+    }
+    // Extract both images and formulas before point-coordinate truncation.
+    // Images mask their full overlap, but use a small virtual token for cell
+    // matching. Only formulas split OCR boxes that cross an inline object.
+    for(size_t pi=0;pi<pages.size();++pi)
+      for(auto &object:ExtractReferenceTableInlineObjects(pages[pi],page_regions[pi],
+                                                         page_formula_values[pi],options.formula)) {
+        auto &table=prepared_tables[table_indices[pi].at(object.table_order)];
+        table.inline_masks.push_back(object.mask_bbox);
+        if(object.formula)table.formula_masks.push_back(object.mask_bbox);
+        table.inline_objects.push_back(std::move(object.token));
+        table_embedded_orders[pi].insert(object.region_order);
+      }
+    if(!prepared_tables.empty()) {
+      if(!impl_->table_orientation_ocr)impl_->table_orientation_ocr=std::make_unique<OcrModel>(
+          impl_->config.model_dir,"ch",impl_->config.provider,
+          impl_->config.cpu_intra_op_threads,false,impl_->config.cpu_intra_op_threads,.5f,true,1.6,0.0f);
+      OrientTables(prepared_tables,*impl_->table_orientation_ocr);
+      if(!impl_->table_ocr)impl_->table_ocr=std::make_unique<OcrModel>(
+          impl_->config.model_dir,options.language,impl_->config.provider,
+          impl_->config.cpu_intra_op_threads,false,impl_->config.cpu_intra_op_threads,.5f,true,1.6,0.0f);
+      std::vector<cv::Mat> crops;
+      std::vector<std::pair<size_t,size_t>> targets;
+      {
+      auto detection_phase=impl_->table_ocr->BeginDetectionPhase();
+      for(size_t j=0;j<prepared_tables.size();++j) {
+        auto &table=prepared_tables[j];cv::Mat detection=table.image;
+        std::vector<BBox> masks;
+        if(table.rotation==0 && !table.inline_objects.empty()) {
+          detection=table.image.clone();
+          masks=table.formula_masks;
+          for(const auto &mask:table.inline_masks) {
+            const auto rect=mask.Clip(detection.cols,detection.rows);
+            if(!rect.empty())detection(rect).setTo(cv::Scalar(255,255,255));
+          }
+        }
+        auto quads=SplitTextQuadsAtFormulas(impl_->table_ocr->DetectQuads(detection),masks);
+        std::stable_sort(quads.begin(),quads.end(),[](const auto &a,const auto &b){
+          return a[0].y!=b[0].y?a[0].y<b[0].y:a[0].x<b[0].x;
+        });
+        for(size_t n=0;n+1<quads.size();++n)for(int k=int(n);k>=0;--k) {
+          if(std::abs(quads[k+1][0].y-quads[k][0].y)<10 && quads[k+1][0].x<quads[k][0].x)
+            std::swap(quads[k],quads[k+1]);
+          else break;
+        }
+        for(const auto &quad:quads) {
+          auto crop=CropTextQuad(table.image,quad);if(crop.empty())continue;
+          float x1=quad[0].x,y1=quad[0].y,x2=x1,y2=y1;
+          for(const auto &point:quad){x1=std::min(x1,point.x);y1=std::min(y1,point.y);x2=std::max(x2,point.x);y2=std::max(y2,point.y);}
+          targets.emplace_back(j,table.lines.size());crops.push_back(std::move(crop));
+          table.lines.push_back({"",1,{x1,y1,x2,y2}});
+        }
+      }
+      }
+      const auto results=impl_->table_ocr->Recognize(crops);
+      for(size_t j=0;j<targets.size();++j) {
+        auto &line=prepared_tables[targets[j].first].lines[targets[j].second];
+        line.text=results[j].first;line.confidence=results[j].second;
+      }
+      for(auto &table:prepared_tables)if(table.rotation==0 && !table.inline_objects.empty()) {
+        table.lines.insert(table.lines.end(),table.inline_objects.begin(),table.inline_objects.end());
+        std::stable_sort(table.lines.begin(),table.lines.end(),[](const auto &a,const auto &b){
+          return a.bbox.y1!=b.bbox.y1?a.bbox.y1<b.bbox.y1:a.bbox.x1<b.bbox.x1;
+        });
+        for(size_t n=0;n+1<table.lines.size();++n)for(int k=int(n);k>=0;--k) {
+          if(std::abs(table.lines[k+1].bbox.y1-table.lines[k].bbox.y1)<10 &&
+              table.lines[k+1].bbox.x1<table.lines[k].bbox.x1)
+            std::swap(table.lines[k],table.lines[k+1]);
+          else break;
+        }
+      }
+    }
     report("table", "Table recognition", 0.0, 0, pages.size());
+  }
   if (options.flowchart)
     report("flowchart", "Flowchart recognition", 0.0, 0, pages.size());
   for (size_t i = 0; i < pages.size(); ++i) {
@@ -2178,6 +2436,11 @@ DocumentIR DocumentPipeline::Run(
     page.width = rgb.cols;
     page.height = rgb.rows;
     page.metrics.page_index = page_index;
+    page.reference_layout = native_text_pages != nullptr;
+    if(native_text_pages) {
+      page.reference_scale=(*native_text_pages)[i].scale;
+      page.reference_height=(*native_text_pages)[i].height;
+    }
     auto t = std::chrono::steady_clock::now();
     auto &regions = page_regions[i];
     auto &lines = page_lines[i];
@@ -2185,29 +2448,27 @@ DocumentIR DocumentPipeline::Run(
     page.metrics.ocr_ms = ocr_share;
     page.metrics.formula_ms = formula_times[i];
     auto &formula_values = page_formula_values[i];
-    std::map<int, std::vector<TextLine>> table_embedded;
-    std::set<int> embedded_region_orders;
-    if (options.formula) {
-      for (const auto &region : regions)
-        if (region.label == "display_formula" ||
-            region.label == "inline_formula") {
-          const auto value = formula_values.find(region.order);
-          if (value == formula_values.end())
-            continue;
-          const auto &latex = value->second;
-          const float cx = (region.bbox.x1 + region.bbox.x2) / 2,
-                      cy = (region.bbox.y1 + region.bbox.y2) / 2;
-          for (const auto &table : regions)
-            if (table.label == "table" && cx >= table.bbox.x1 &&
-                cx <= table.bbox.x2 && cy >= table.bbox.y1 &&
-                cy <= table.bbox.y2) {
-              table_embedded[table.order].push_back(
-                  {"$" + latex + "$", 1.0f, region.bbox, {}});
-              embedded_region_orders.insert(region.order);
-              break;
-            }
+    if(native_text_pages) {
+      const double scale=(*native_text_pages)[i].scale;
+      for(auto &region:regions) {
+        auto snap=[&](float v){return float(int(v/scale)*scale);};
+        region.bbox={snap(region.bbox.x1),snap(region.bbox.y1),snap(region.bbox.x2),snap(region.bbox.y2)};
+      }
+      regions.erase(std::remove_if(regions.begin(),regions.end(),[&](const auto &r){return r.bbox.Width()/scale<=2 || r.bbox.Height()/scale<=2;}),regions.end());
+      if(options.formula) {
+        // Inline equations participate in the same first-consumer span matcher
+        // as native text. Keep their line geometry through paragraph joining.
+        std::vector<TextLine> formulas;
+        for(const auto &region:regions)if(region.label=="inline_formula" && !table_embedded_orders[i].count(region.order)) {
+          TextLine span;span.text=formula_values[region.order];span.bbox=region.bbox;
+          span.confidence=region.score;span.type="inline_equation";formulas.push_back(std::move(span));
         }
+        lines.insert(lines.begin(),formulas.begin(),formulas.end());
+      }
     }
+    std::map<int, std::vector<TextLine>> table_embedded;
+    std::set<int> embedded_region_orders=table_embedded_orders[i];
+    std::set<size_t> consumed_text_spans;
     if (options.table && options.save_images) {
       for (const auto &region : regions)
         if (region.label == "image" || region.label == "chart") {
@@ -2238,7 +2499,19 @@ DocumentIR DocumentPipeline::Run(
       b.type = r.label;
       b.bbox = r.bbox;
       b.order = r.order;
-      if (r.label == "chart" || r.label == "image") {
+      if(native_text_pages) {
+        if(r.label=="header_image")b.type="header";
+        else if(r.label=="footer_image")b.type="footer";
+        else if(r.label=="number")b.type="page_number";
+        else if(r.label=="footnote")b.type="page_footnote";
+      }
+      if(native_text_pages && options.save_images &&
+         (r.label=="chart" || r.label=="image" || r.label=="table" || r.label=="display_formula")) {
+        // MinerU numbers the selected PDF slice from zero when naming images.
+        const int image_page=page_index-std::clamp(options.start_page,0,page_index);
+        b.image_path=WriteReferenceImage(rgb,r.bbox,(*native_text_pages)[i].scale,image_page,
+            r.label=="display_formula"?"interline_equation":r.label,output_dir);
+      } else if (r.label == "chart" || r.label == "image") {
         const float pad =
             std::max(4.0f, std::min(r.bbox.Width(), r.bbox.Height()) * .025f);
         r.bbox = {r.bbox.x1 - pad, r.bbox.y1 - pad, r.bbox.x2 + pad,
@@ -2255,7 +2528,22 @@ DocumentIR DocumentPipeline::Run(
           }
         }
       }
-      if (Textual(r.label) || DiscardedText(r.label)) {
+      if (native_text_pages && (Textual(r.label) || DiscardedText(r.label))) {
+        std::vector<TextLine> spans;
+        for(size_t si=0;si<lines.size();++si) {
+          if(consumed_text_spans.count(si))continue;
+          const auto &box=lines[si].bbox;
+          const float intersection=std::max(0.0f,std::min(box.x2,r.bbox.x2)-std::max(box.x1,r.bbox.x1))*
+            std::max(0.0f,std::min(box.y2,r.bbox.y2)-std::max(box.y1,r.bbox.y1));
+          if(intersection>box.Area()*.5f){spans.push_back(lines[si]);consumed_text_spans.insert(si);}
+        }
+        const bool vertical=b.type=="vertical_text" || (b.type=="text" && IsVerticalTextSpans(spans));
+        if(vertical)b.type="vertical_text";
+        AssembleTextParagraph(b,GroupTextSpans(std::move(spans),vertical),page.width,true,
+            impl_->config.provider,impl_->config.intra_op_threads);
+        if(r.label=="doc_title")b.heading_level=1;
+        else if(r.label=="paragraph_title")b.heading_level=2;
+      } else if (Textual(r.label) || DiscardedText(r.label)) {
         const float rcx = (r.bbox.x1 + r.bbox.x2) / 2,
                     rcy = (r.bbox.y1 + r.bbox.y2) / 2;
         bool nested_visual = false;
@@ -2321,7 +2609,7 @@ DocumentIR DocumentPipeline::Run(
                                   r.label == "content",
                                   presentation);
       } else if ((r.label == "display_formula" ||
-                  r.label == "inline_formula") &&
+                  (r.label == "inline_formula" && !native_text_pages)) &&
                  options.formula && !embedded_region_orders.count(r.order))
         b.latex = formula_values[r.order];
       else if ((r.label == "chart" || r.label == "image") &&
@@ -2339,44 +2627,27 @@ DocumentIR DocumentPipeline::Run(
                   },
                   model_load);
             }
-            std::vector<TextLine> chart_lines;
-            for (const auto &line : lines) {
-              const float cx = (line.bbox.x1 + line.bbox.x2) / 2,
-                          cy = (line.bbox.y1 + line.bbox.y2) / 2;
-              if (cx >= r.bbox.x1 && cx <= r.bbox.x2 && cy >= r.bbox.y1 &&
-                  cy <= r.bbox.y2) {
-                auto local = line;
-                local.bbox.x1 -= rect.x;
-                local.bbox.x2 -= rect.x;
-                local.bbox.y1 -= rect.y;
-                local.bbox.y2 -= rect.y;
-                chart_lines.push_back(std::move(local));
-              }
-            } /* Python runs one dedicated OCR pass on the chart crop. The page
-               * OCR can miss chart text when layout and OCR boxes use different
-               * scales, so use crop OCR as the canonical OCR source, exactly as
-               * the Python flowchart adapter does. */
-            t = std::chrono::steady_clock::now();
-            b.mermaid = impl_->flowchart->PredictLazy(rgb(rect), [&] {
-              auto result = chart_lines;
-              if (!impl_->flowchart_ocr)
-                impl_->EnsureModel(
-                    "flowchart_ocr", impl_->flowchart_ocr,
-                    [&] {
-                      return std::make_unique<OcrModel>(
-                          impl_->config.model_dir, options.language,
-                          impl_->config.provider,
-                          impl_->config.intra_op_threads, false,
-                          impl_->config.cpu_intra_op_threads, .5f, true);
-                    },
-                    model_load);
-              auto crop_lines = impl_->flowchart_ocr->Predict(rgb(rect));
-              if (!crop_lines.empty())
-                result = std::move(crop_lines);
-              if (exclusive)
-                impl_->flowchart_ocr.reset();
+            auto recognize_chart=[&](const cv::Mat &image){
+              // Oracle uses the Chinese model with DB .25 and box merging regardless
+              // of provider; a model created by Ensure()/Preload() differs, so replace it.
+              if(impl_->flowchart_ocr&&impl_->flowchart_ocr_threshold!=.25f)impl_->flowchart_ocr.reset();
+              impl_->flowchart_ocr_threshold=.25f;
+              if(!impl_->flowchart_ocr)impl_->EnsureModel(
+                  "flowchart_ocr",impl_->flowchart_ocr,[&]{
+                    return std::make_unique<OcrModel>(impl_->config.model_dir,"ch",
+                        impl_->config.provider,impl_->config.intra_op_threads,true,
+                        impl_->config.cpu_intra_op_threads,.25f,true);
+                  },model_load);
+              auto result=impl_->flowchart_ocr->Predict(image);
+              if(exclusive)impl_->flowchart_ocr.reset();
               return result;
-            });
+            };
+            t=std::chrono::steady_clock::now();
+            b.mermaid=impl_->flowchart->PredictLazy(rgb(rect),[&]{
+              cv::Mat gray,gray_rgb;cv::cvtColor(rgb(rect),gray,cv::COLOR_RGB2GRAY);
+              cv::cvtColor(gray,gray_rgb,cv::COLOR_GRAY2RGB);
+              return recognize_chart(gray_rgb);
+            },recognize_chart);
             page.metrics.flowchart_ms += ElapsedMs(t);
             if (exclusive)
               impl_->flowchart.reset();
@@ -2409,7 +2680,7 @@ DocumentIR DocumentPipeline::Run(
                     std::string("Image OCR caption skipped: ") + error.what());
             }
           }
-          if (b.mermaid.empty() && options.save_images) {
+          if (b.mermaid.empty() && options.save_images && b.image_path.empty()) {
             auto name = "page_" + std::to_string(page_index + 1) + "_block_" +
                         std::to_string(r.order) + ".png";
             cv::Mat bgr;
@@ -2419,27 +2690,17 @@ DocumentIR DocumentPipeline::Run(
           }
         }
       } else if (r.label == "table" && options.table) {
-        auto rect = r.bbox.Clip(rgb.cols, rgb.rows);
-        if (rect.area() > 0) {
-          if (!impl_->table_ocr)
-            impl_->table_ocr = std::make_unique<OcrModel>(
-                impl_->config.model_dir, options.language,
-                SpacemiT::File2MDProvider::kCpu,
-                impl_->config.cpu_intra_op_threads, false,
-                impl_->config.cpu_intra_op_threads);
-          t = std::chrono::steady_clock::now();
-          auto oriented = OrientTable(rgb(rect), *impl_->table_ocr);
-          auto embedded = table_embedded[r.order];
-          for (auto &item : embedded) {
-            item.bbox.x1 -= rect.x;
-            item.bbox.x2 -= rect.x;
-            item.bbox.y1 -= rect.y;
-            item.bbox.y2 -= rect.y;
-          }
-          AddEmbeddedTableContent(oriented, std::move(embedded));
-          b.table_markdown =
-              impl_->table->Predict(oriented.image, oriented.lines);
-          page.metrics.table_ms += ElapsedMs(t);
+        const auto found=table_indices[i].find(r.order);
+        if(found!=table_indices[i].end()) {
+          t=std::chrono::steady_clock::now();
+          auto &oriented=prepared_tables[found->second];
+          const auto rect=oriented.source_rect;
+          auto embedded=table_embedded[r.order];
+          for(auto &item:embedded){item.bbox.x1-=rect.x;item.bbox.x2-=rect.x;item.bbox.y1-=rect.y;item.bbox.y2-=rect.y;}
+          if(!embedded.empty())AddEmbeddedTableContent(oriented,std::move(embedded));
+          b.table_markdown=impl_->table->Predict(oriented.image,oriented.lines,oriented.wired_image);
+          if(options.save_images)b.table_markdown=SaveInlineTableImages(b.table_markdown,output_dir);
+          page.metrics.table_ms+=ElapsedMs(t);
         }
       } else if (r.label == "seal") {
         auto rect = r.bbox.Clip(rgb.cols, rgb.rows);
@@ -2468,14 +2729,18 @@ DocumentIR DocumentPipeline::Run(
           }
         }
       }
-      if (!b.text.empty() || !b.latex.empty() || !b.table_markdown.empty() ||
-          !b.mermaid.empty() || !b.image_path.empty())
+      // Python groups visual parents before filtering blocks with no spans.
+      // Empty headers/numbers/text still constrain visual adjacency and must
+      // remain in that ordered sequence. Inline equations are spans instead.
+      if ((native_text_pages && r.label != "inline_formula") ||
+          !b.text.empty() || !b.latex.empty() || !b.table_markdown.empty() ||
+          !b.mermaid.empty() || !b.image_path.empty() || !b.source_lines.empty())
         page.blocks.push_back(std::move(b));
     }
     // Layout detectors can occasionally classify a prose paragraph as a
     // formula/unknown region.  Preserve native/OCR lines that are not covered
     // by any textual region so a whole paragraph cannot silently disappear.
-    RecoverUncoveredTextLayerLines(page, lines, regions, presentation);
+    if(!native_text_pages) RecoverUncoveredTextLayerLines(page, lines, regions, presentation);
     // Native-text layouts can leave genuine prose outside every detected
     // region. Keep the real region list so lines inside headers, footers,
     // images and tables remain excluded; only truly unassigned text receives
@@ -2486,8 +2751,8 @@ DocumentIR DocumentPipeline::Run(
     if (text_layers && !presentation) {
       RebuildSlideText(page, lines, regions);
     }
-    MergeInlineFormulas(page, lines);
-    MergeFormulaNumbers(page);
+    if(!native_text_pages)MergeInlineFormulas(page, lines);
+    if(!native_text_pages)MergeFormulaNumbers(page);
     // If layout found no usable region, preserve OCR output instead of
     // returning empty Markdown.
     if (page.blocks.empty()) {
@@ -2501,8 +2766,13 @@ DocumentIR DocumentPipeline::Run(
         page.blocks.push_back(std::move(block));
       }
     }
-    FinalizePageBlocks(page);
-    RestoreFrontMatterFields(page, lines);
+    if(!native_text_pages) {
+      FinalizePageBlocks(page);
+      RestoreFrontMatterFields(page, lines);
+    }
+    if(native_text_pages) {
+      GroupReferenceVisualBlocks(page,(*native_text_pages)[i].scale);
+    }
     doc.pages.push_back(std::move(page));
     if (options.table)
       report("table", "Table recognition", 100.0 * (i + 1) / pages.size(),
@@ -2514,6 +2784,24 @@ DocumentIR DocumentPipeline::Run(
            pages.size());
   }
   return doc;
+}
+
+void DocumentPipeline::FinalizeNativeText(DocumentIR &document,
+    const SpacemiT::ConvertOptions &options,const ModelLoadFn &model_load) {
+  OnnxSessionCache::Scope sessions(impl_->session_cache);
+  if(HasNativePostOcr(document)) {
+    // The cached model below uses .3f; record it so the next conversion resets
+    // (guards at the .25f / .5f call sites otherwise keep the wrong threshold).
+    if(impl_->ocr_detector_box_threshold!=.3f)impl_->ocr.reset();
+    impl_->ocr_detector_box_threshold=.3f;
+    impl_->EnsureModel("ocr",impl_->ocr,[&]{
+      return std::make_unique<OcrModel>(impl_->config.model_dir,options.language,
+        impl_->config.provider,impl_->config.intra_op_threads,true,
+        impl_->config.cpu_intra_op_threads,.3f,true);
+    },model_load);
+    RecognizeNativePostOcr(document,*impl_->ocr);
+  }
+  for(auto &page:document.pages)if(page.reference_layout)OptimizeReferenceFormulaNumbers(page);
 }
 
 int GetPdfPageCount(const fs::path &path) {

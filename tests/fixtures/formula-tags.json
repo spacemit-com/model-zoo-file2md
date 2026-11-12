@@ -1,0 +1,418 @@
+[
+  {
+    "input": "1",
+    "expected": "1"
+  },
+  {
+    "input": " 1 ",
+    "expected": "1"
+  },
+  {
+    "input": " \u001c1 \u001c",
+    "expected": "1"
+  },
+  {
+    "input": "(1)",
+    "expected": "1"
+  },
+  {
+    "input": " (1) ",
+    "expected": "1"
+  },
+  {
+    "input": " \u001c(1) \u001c",
+    "expected": "1"
+  },
+  {
+    "input": "（1）",
+    "expected": "1"
+  },
+  {
+    "input": " （1） ",
+    "expected": "1"
+  },
+  {
+    "input": " \u001c（1） \u001c",
+    "expected": "1"
+  },
+  {
+    "input": "(1",
+    "expected": "1"
+  },
+  {
+    "input": " (1 ",
+    "expected": "1"
+  },
+  {
+    "input": " \u001c(1 \u001c",
+    "expected": "1"
+  },
+  {
+    "input": "1)",
+    "expected": "1"
+  },
+  {
+    "input": " 1) ",
+    "expected": "1"
+  },
+  {
+    "input": " \u001c1) \u001c",
+    "expected": "1"
+  },
+  {
+    "input": "2",
+    "expected": "2"
+  },
+  {
+    "input": " 2 ",
+    "expected": "2"
+  },
+  {
+    "input": " \u001c2 \u001c",
+    "expected": "2"
+  },
+  {
+    "input": "(2)",
+    "expected": "2"
+  },
+  {
+    "input": " (2) ",
+    "expected": "2"
+  },
+  {
+    "input": " \u001c(2) \u001c",
+    "expected": "2"
+  },
+  {
+    "input": "（2）",
+    "expected": "2"
+  },
+  {
+    "input": " （2） ",
+    "expected": "2"
+  },
+  {
+    "input": " \u001c（2） \u001c",
+    "expected": "2"
+  },
+  {
+    "input": "(2",
+    "expected": "2"
+  },
+  {
+    "input": " (2 ",
+    "expected": "2"
+  },
+  {
+    "input": " \u001c(2 \u001c",
+    "expected": "2"
+  },
+  {
+    "input": "2)",
+    "expected": "2"
+  },
+  {
+    "input": " 2) ",
+    "expected": "2"
+  },
+  {
+    "input": " \u001c2) \u001c",
+    "expected": "2"
+  },
+  {
+    "input": "A-2",
+    "expected": "A-2"
+  },
+  {
+    "input": " A-2 ",
+    "expected": "A-2"
+  },
+  {
+    "input": " \u001cA-2 \u001c",
+    "expected": "A-2"
+  },
+  {
+    "input": "(A-2)",
+    "expected": "A-2"
+  },
+  {
+    "input": " (A-2) ",
+    "expected": "A-2"
+  },
+  {
+    "input": " \u001c(A-2) \u001c",
+    "expected": "A-2"
+  },
+  {
+    "input": "（A-2）",
+    "expected": "A-2"
+  },
+  {
+    "input": " （A-2） ",
+    "expected": "A-2"
+  },
+  {
+    "input": " \u001c（A-2） \u001c",
+    "expected": "A-2"
+  },
+  {
+    "input": "(A-2",
+    "expected": "A-2"
+  },
+  {
+    "input": " (A-2 ",
+    "expected": "A-2"
+  },
+  {
+    "input": " \u001c(A-2 \u001c",
+    "expected": "A-2"
+  },
+  {
+    "input": "A-2)",
+    "expected": "A-2"
+  },
+  {
+    "input": " A-2) ",
+    "expected": "A-2"
+  },
+  {
+    "input": " \u001cA-2) \u001c",
+    "expected": "A-2"
+  },
+  {
+    "input": "1.1",
+    "expected": "1.1"
+  },
+  {
+    "input": " 1.1 ",
+    "expected": "1.1"
+  },
+  {
+    "input": " \u001c1.1 \u001c",
+    "expected": "1.1"
+  },
+  {
+    "input": "(1.1)",
+    "expected": "1.1"
+  },
+  {
+    "input": " (1.1) ",
+    "expected": "1.1"
+  },
+  {
+    "input": " \u001c(1.1) \u001c",
+    "expected": "1.1"
+  },
+  {
+    "input": "（1.1）",
+    "expected": "1.1"
+  },
+  {
+    "input": " （1.1） ",
+    "expected": "1.1"
+  },
+  {
+    "input": " \u001c（1.1） \u001c",
+    "expected": "1.1"
+  },
+  {
+    "input": "(1.1",
+    "expected": "1.1"
+  },
+  {
+    "input": " (1.1 ",
+    "expected": "1.1"
+  },
+  {
+    "input": " \u001c(1.1 \u001c",
+    "expected": "1.1"
+  },
+  {
+    "input": "1.1)",
+    "expected": "1.1"
+  },
+  {
+    "input": " 1.1) ",
+    "expected": "1.1"
+  },
+  {
+    "input": " \u001c1.1) \u001c",
+    "expected": "1.1"
+  },
+  {
+    "input": "１２",
+    "expected": "12"
+  },
+  {
+    "input": " １２ ",
+    "expected": "12"
+  },
+  {
+    "input": " \u001c１２ \u001c",
+    "expected": "12"
+  },
+  {
+    "input": "(１２)",
+    "expected": "12"
+  },
+  {
+    "input": " (１２) ",
+    "expected": "12"
+  },
+  {
+    "input": " \u001c(１２) \u001c",
+    "expected": "12"
+  },
+  {
+    "input": "（１２）",
+    "expected": "12"
+  },
+  {
+    "input": " （１２） ",
+    "expected": "12"
+  },
+  {
+    "input": " \u001c（１２） \u001c",
+    "expected": "12"
+  },
+  {
+    "input": "(１２",
+    "expected": "12"
+  },
+  {
+    "input": " (１２ ",
+    "expected": "12"
+  },
+  {
+    "input": " \u001c(１２ \u001c",
+    "expected": "12"
+  },
+  {
+    "input": "１２)",
+    "expected": "12"
+  },
+  {
+    "input": " １２) ",
+    "expected": "12"
+  },
+  {
+    "input": " \u001c１２) \u001c",
+    "expected": "12"
+  },
+  {
+    "input": "(3)",
+    "expected": "3"
+  },
+  {
+    "input": " (3) ",
+    "expected": "3"
+  },
+  {
+    "input": " \u001c(3) \u001c",
+    "expected": "3"
+  },
+  {
+    "input": "((3))",
+    "expected": "(3)"
+  },
+  {
+    "input": " ((3)) ",
+    "expected": "(3)"
+  },
+  {
+    "input": " \u001c((3)) \u001c",
+    "expected": "(3)"
+  },
+  {
+    "input": "（(3)）",
+    "expected": "(3)"
+  },
+  {
+    "input": " （(3)） ",
+    "expected": "(3)"
+  },
+  {
+    "input": " \u001c（(3)） \u001c",
+    "expected": "(3)"
+  },
+  {
+    "input": "((3)",
+    "expected": "(3"
+  },
+  {
+    "input": " ((3) ",
+    "expected": "(3"
+  },
+  {
+    "input": " \u001c((3) \u001c",
+    "expected": "(3"
+  },
+  {
+    "input": "(3))",
+    "expected": "3)"
+  },
+  {
+    "input": " (3)) ",
+    "expected": "3)"
+  },
+  {
+    "input": " \u001c(3)) \u001c",
+    "expected": "3)"
+  },
+  {
+    "input": "  ",
+    "expected": ""
+  },
+  {
+    "input": " \u001c \u001c",
+    "expected": ""
+  },
+  {
+    "input": "()",
+    "expected": ""
+  },
+  {
+    "input": " () ",
+    "expected": ""
+  },
+  {
+    "input": " \u001c() \u001c",
+    "expected": ""
+  },
+  {
+    "input": "（）",
+    "expected": ""
+  },
+  {
+    "input": " （） ",
+    "expected": ""
+  },
+  {
+    "input": " \u001c（） \u001c",
+    "expected": ""
+  },
+  {
+    "input": "(",
+    "expected": ""
+  },
+  {
+    "input": " ( ",
+    "expected": ""
+  },
+  {
+    "input": " \u001c( \u001c",
+    "expected": ""
+  },
+  {
+    "input": ")",
+    "expected": ""
+  },
+  {
+    "input": " ) ",
+    "expected": ""
+  },
+  {
+    "input": " \u001c) \u001c",
+    "expected": ""
+  }
+]

@@ -15,6 +15,14 @@ enum class ArrowType { Solid, Dashed, Thick, Dotted };
 struct Node { std::string id; NodeShape shape=NodeShape::Rectangle; BBox bbox; std::string text; float text_confidence=0; };
 struct Edge { std::string from_node; std::string to_node; ArrowType arrow_type=ArrowType::Solid; std::string label; float confidence=1; std::string kind="main"; bool uncertain=false; };
 struct Polyline { std::vector<cv::Point2f> points; cv::Point2f First() const; cv::Point2f Last() const; float Length() const; };
+class Graph;
+BBox DecodeFlowchartNodeBox(const std::array<float,4>& box, double scale,
+                           int left, int top, int width, int height);
+std::vector<Node> PrepareFlowchartNodes(std::vector<Node> nodes);
+void AssignFlowchartWords(std::vector<Node>& nodes, const std::vector<TextLine>& words);
+std::string CleanFlowchartText(const std::string& text);
+cv::Point2f NodeCenter(const Node& node);
+bool NeedsFlowchartInference(const Graph& graph);
 
 class Graph {
 public:

@@ -57,13 +57,13 @@ class CMakeBuild(build_ext):
 
 setup(
     name="spacemit_file2md",
-    version="0.1.1",
+    version="0.1.2",
     description="SpacemiT native document-to-Markdown converter",
     long_description=(Path(__file__).parent / "README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     packages=find_packages(),
     # Keep the attribution notice; PDFium is downloaded to the external third-party cache.
-    package_data={"spacemit_file2md": ["PDFIUM_LICENSE"]},
+    package_data={"spacemit_file2md": ["PDFIUM_LICENSE", "FASTTEXT_LICENSE", "OPENCV_LICENSE", "NUMPY_LICENSE", "MAGIKA_LICENSE", "MINERU_LICENSE"]},
     ext_modules=[CMakeExtension("spacemit_file2md._spacemit_file2md", str(Path(__file__).parent.parent))],
     cmdclass={"build_ext": CMakeBuild},
     python_requires=">=3.10",

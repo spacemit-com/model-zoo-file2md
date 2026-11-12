@@ -1,3 +1,7 @@
+// Ported from OpenDataLab MinerU (https://github.com/opendatalab/MinerU),
+// revision 6d60c171. Modified and translated to C++ by SpacemiT.
+// See NOTICE and docs/licenses/mineru-LICENSE.md for the upstream license.
+
 #include "input/web_converter.hpp"
 
 #include <curl/curl.h>

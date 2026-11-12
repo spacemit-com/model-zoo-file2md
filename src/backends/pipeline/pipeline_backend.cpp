@@ -1,8 +1,13 @@
+// Ported from OpenDataLab MinerU (https://github.com/opendatalab/MinerU),
+// revision 6d60c171. Modified and translated to C++ by SpacemiT.
+// See NOTICE and docs/licenses/mineru-LICENSE.md for the upstream license.
+
 #include "backends/pipeline/pipeline_backend.hpp"
 #include "input/direct_converter.hpp"
 #include "input/input_resolver.hpp"
 #include "input/pdf_classifier.hpp"
 #include "input/pdfium_renderer.hpp"
+#include "input/image_pdf.hpp"
 #if defined(FILE2MD_ENABLE_WEB_CONVERTER)
 #include "input/web_converter.hpp"
 #endif
@@ -63,7 +68,7 @@ std::string ContentType(const DocumentBlock &block) {
 }
 
 nlohmann::json BlockJson(const DocumentBlock &block) {
-  return {
+  nlohmann::json value = {
       {"type", ContentType(block)},
       {"layout_type", block.type},
       {"bbox", {block.bbox.x1, block.bbox.y1, block.bbox.x2, block.bbox.y2}},
@@ -76,13 +81,38 @@ nlohmann::json BlockJson(const DocumentBlock &block) {
       {"image_path", block.image_path},
       {"heading_level", block.heading_level},
       {"cross_page", block.cross_page}};
+  if(block.type=="algorithm") {
+    value["sub_type"]=block.code_language.empty()?"algorithm":"code";
+    if(!block.code_language.empty())value["guess_lang"]=block.code_language;
+  }
+  if(!block.source_lines.empty()) {
+    value["lines"]=nlohmann::json::array();
+    for(const auto &line:block.source_lines) {
+      nlohmann::json item{{"bbox",{line.bbox.x1,line.bbox.y1,line.bbox.x2,line.bbox.y2}},
+                          {"is_list_start_line",line.list_start},
+                          {"spans",nlohmann::json::array()}};
+      for(const auto &span:line.fragments)
+        item["spans"].push_back({{"bbox",{span.bbox.x1,span.bbox.y1,span.bbox.x2,span.bbox.y2}},
+                                  {"type",span.type},{"content",span.text}});
+      value["lines"].push_back(std::move(item));
+    }
+  }
+  if(!block.visual_children.empty()) {
+    value["blocks"]=nlohmann::json::array();
+    for(const auto &child:block.visual_children)value["blocks"].push_back(BlockJson(child));
+  }
+  return value;
 }
 
 nlohmann::json MiddleJson(const BackendResult &result) {
   nlohmann::json value{{"schema_version", 1},
+                       {"title",result.document.title},
                        {"pages", nlohmann::json::array()}};
   for (const auto &page : result.document.pages) {
     nlohmann::json item{{"page_idx", page.index},
+                        {"reference_layout",page.reference_layout},
+                        {"reference_scale",page.reference_scale},
+                        {"reference_height",page.reference_height},
                         {"width", page.width},
                         {"height", page.height},
                         {"blocks", nlohmann::json::array()}};
@@ -217,6 +247,9 @@ std::vector<StageSpec> BuildStages(InputKind kind,
     break;
   case InputKind::kImage:
     stages.push_back({"image_decode", "Image decoding"});
+    stages.push_back({"pdf_classify", "PDF classification"});
+    stages.push_back({"render", "PDF rendering"});
+    stages.push_back({"text_extract", "Native text extraction"});
     add_inference();
     break;
   }
@@ -531,15 +564,10 @@ BackendResult PipelineBackend::Convert(const std::string &source,
       fs::path input_path = resolved_source;
       if (input.kind == InputKind::kImage) {
         tracker.Begin("image_decode");
-        result.route = "image-inference";
-        cv::Mat bgr = cv::imread(resolved_source);
-        if (bgr.empty())
-          throw std::runtime_error("Unable to read image");
-        cv::Mat rgb;
-        cv::cvtColor(bgr, rgb, cv::COLOR_BGR2RGB);
-        pages.push_back(std::move(rgb));
+        input_path=PrepareReferenceImagePdf(resolved_source,out/".work",impl_->config.pdf_dpi);
         tracker.Complete("image_decode", 1, 1);
-      } else {
+      }
+      {
         if (input.kind == InputKind::kOffice) {
           tracker.Begin("libreoffice");
           input_path = ConvertOfficeToPdf(resolved_source, out / ".work");
@@ -561,12 +589,11 @@ BackendResult PipelineBackend::Convert(const std::string &source,
           result.classification_reason = "forced-ocr";
         }
         tracker.Complete("pdf_classify");
-        if (use_text)
-          tracker.Skip("ocr");
-        else
+        if (!use_text)
           tracker.Skip("text_extract");
         result.route =
-            std::string(input.kind == InputKind::kOffice ? "office-" : "pdf-") +
+            std::string(input.kind == InputKind::kOffice ? "office-" :
+                        input.kind == InputKind::kImage ? "image-" : "pdf-") +
             (use_text ? "text" : "ocr");
         const int page_count = GetPdfPageCount(input_path);
         const int start =
@@ -580,12 +607,14 @@ BackendResult PipelineBackend::Convert(const std::string &source,
         for (int begin = start; begin <= end; begin += window) {
           const int window_end = std::min(end, begin + window - 1);
           tracker.Begin("render");
-          pages =
-              RenderPdf(input_path, impl_->config.pdf_dpi, begin, window_end);
-          std::vector<cv::Mat> formula_pages;
-          if (options.formula)
-            formula_pages = RenderPdfWithPdfium(
-                input_path, impl_->config.pdf_dpi, begin, window_end);
+          // MinerU feeds PDFium pixels to every image-based model. Using
+          // Poppler for layout/OCR while rendering only formulas with PDFium
+          // changes the model input even with identical PDF/model files.
+          pages = RenderPdfWithPdfium(input_path, impl_->config.pdf_dpi, begin,
+                                      window_end);
+          if (pages.empty())
+            pages =
+                RenderPdf(input_path, impl_->config.pdf_dpi, begin, window_end);
           tracker.Report("render", "PDF rendering",
                          100.0 * (window_end - start + 1) / total,
                          window_end - start + 1, total);
@@ -601,9 +630,11 @@ BackendResult PipelineBackend::Convert(const std::string &source,
                            completed, total);
           };
           std::vector<std::vector<TextLine>> native_lines;
+          auto native_chars = ExtractPdfiumCharacters(input_path, impl_->config.pdf_dpi,
+                                                       begin, window_end, use_text);
           if (use_text) {
             tracker.Begin("text_extract");
-            native_lines = ExtractPdfTextLinesStructured(
+            if(native_chars.empty()) native_lines = ExtractPdfTextLinesStructured(
                 input_path, impl_->config.pdf_dpi, begin, window_end);
             tracker.Report("text_extract", "Native text extraction",
                            100.0 * (window_end - start + 1) / total,
@@ -611,27 +642,17 @@ BackendResult PipelineBackend::Convert(const std::string &source,
           }
           auto part = impl_->pipeline->Run(pages, options, out, window_progress,
                                            log, model_load, cancelled, begin,
-                                           use_text ? &native_lines : nullptr,
-                                           formula_pages.empty()
-                                               ? nullptr
-                                               : &formula_pages,
+                                           use_text && native_chars.empty() ? &native_lines : nullptr,
+                                           nullptr,
                                            input.suffix == "ppt" ||
                                                input.suffix == "pptx",
-                                           false);
+                                           false, native_chars.empty() ? nullptr : &native_chars,
+                                           !use_text);
           for (auto &page : part.pages)
             result.document.pages.push_back(std::move(page));
         }
+        impl_->pipeline->FinalizeNativeText(result.document,options,model_load);
         PostprocessDocument(result.document);
-      }
-      if (input.kind == InputKind::kImage) {
-        auto image_progress = [&](const PipelineProgress &event) {
-          tracker.Report(event.stage, event.stage_display,
-                         event.stage_percentage, event.current_page,
-                         event.total_pages);
-        };
-            result.document = impl_->pipeline->Run(
-            pages, options, out, image_progress, log, model_load, cancelled,
-            0, nullptr, nullptr, false, true);
       }
     }
 

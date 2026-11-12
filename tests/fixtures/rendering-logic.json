@@ -1,0 +1,4954 @@
+[
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Prices are $5 and $10; variable_name uses *stars*, `ticks` and ~tilde~.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Prices are \\$5 and \\$10; variable\\_name uses \\*stars\\*, \\`ticks\\` and \\~tilde\\~."
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Prices are $5 and $10; variable_name uses *stars*, `ticks` and ~tilde~.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## Prices are \\$5 and \\$10; variable\\_name uses \\*stars\\*, \\`ticks\\` and \\~tilde\\~."
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Prices are $5 and $10; variable_name uses *stars*, `ticks` and ~tilde~.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Prices are \\$5 and \\$10; variable\\_name uses \\*stars\\*, \\`ticks\\` and \\~tilde\\~."
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Prices are $5 and $10; variable_name uses *stars*, `ticks` and ~tilde~.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Prices are \\$5 and \\$10; variable\\_name uses \\*stars\\*, \\`ticks\\` and \\~tilde\\~."
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Already escaped: \\$5 \\_name \\*star\\* and \\\\_name",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Already escaped: \\$5 \\_name \\*star\\* and \\\\\\_name"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Already escaped: \\$5 \\_name \\*star\\* and \\\\_name",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## Already escaped: \\$5 \\_name \\*star\\* and \\\\\\_name"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Already escaped: \\$5 \\_name \\*star\\* and \\\\_name",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Already escaped: \\$5 \\_name \\*star\\* and \\\\\\_name"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Already escaped: \\$5 \\_name \\*star\\* and \\\\_name",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Already escaped: \\$5 \\_name \\*star\\* and \\\\\\_name"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "A literal $",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "x_{i}+y",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and $5.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "A literal \\$ $x_{i}+y$ and \\$5."
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "A literal $",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "x_{i}+y",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and $5.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## A literal \\$ $x_{i}+y$ and \\$5."
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "A literal $",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "x_{i}+y",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and $5.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "A literal \\$ $x_{i}+y$ and \\$5."
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "A literal $",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "x_{i}+y",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and $5.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "A literal \\$ $x_{i}+y$ and \\$5."
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "a_b*~c",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and literal $a_b$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$a_b*~c$ and literal \\$a\\_b\\$"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "a_b*~c",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and literal $a_b$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## $a_b*~c$ and literal \\$a\\_b\\$"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "a_b*~c",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and literal $a_b$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$a_b*~c$ and literal \\$a\\_b\\$"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "a_b*~c",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "and literal $a_b$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$a_b*~c$ and literal \\$a\\_b\\$"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "First $part",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "second_part$ end.",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "First \\$part second\\_part\\$ end."
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "First $part",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "second_part$ end.",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## First \\$part second\\_part\\$ end."
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "First $part",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "second_part$ end.",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "First \\$part second\\_part\\$ end."
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "First $part",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "second_part$ end.",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "First \\$part second\\_part\\$ end."
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "*下一行*",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\*下一行\\*"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "*下一行*",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## 中文\\\\*下一行\\*"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "*下一行*",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\*下一行\\*"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "*下一行*",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\*下一行\\*"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "_下一行_",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\\\_下一行\\_"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "_下一行_",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## 中文\\\\\\_下一行\\_"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "_下一行_",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\\\_下一行\\_"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "中文\\\\",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      },
+      {
+        "bbox": [
+          0,
+          20,
+          300,
+          30
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "_下一行_",
+            "bbox": [
+              0,
+              20,
+              300,
+              30
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "中文\\\\\\_下一行\\_"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal."
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal."
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal."
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "Text ﬀ ﬁ ﬂ ﬃ ﬄ ﬅ ﬆ remains literal."
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "\\mathrm{ﬁ}_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "office.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$\\mathrm{ﬁ}_i$ office."
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "\\mathrm{ﬁ}_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "office.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## $\\mathrm{ﬁ}_i$ office."
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "\\mathrm{ﬁ}_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "office.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$\\mathrm{ﬁ}_i$ office."
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "inline_equation",
+            "content": "\\mathrm{ﬁ}_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "text",
+            "content": "office.",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "$\\mathrm{ﬁ}_i$ office."
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "An unmatched $ followed by",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "\\alpha_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "An unmatched \\$ followed by $\\alpha_i$"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "An unmatched $ followed by",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "\\alpha_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## An unmatched \\$ followed by $\\alpha_i$"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "An unmatched $ followed by",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "\\alpha_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "An unmatched \\$ followed by $\\alpha_i$"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "An unmatched $ followed by",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          },
+          {
+            "type": "inline_equation",
+            "content": "\\alpha_i",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "An unmatched \\$ followed by $\\alpha_i$"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "# literal heading",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\# literal heading"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "# literal heading",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## # literal heading"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "# literal heading",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "# literal heading"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "# literal heading",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "# literal heading"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "####### seven hash marks",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "####### seven hash marks"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "####### seven hash marks",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## ####### seven hash marks"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "####### seven hash marks",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "####### seven hash marks"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "####### seven hash marks",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "####### seven hash marks"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "+ literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\+ literal item"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "+ literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## + literal item"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "+ literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "+ literal item"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "+ literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "+ literal item"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "- literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\- literal item"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "- literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## - literal item"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "- literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "- literal item"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "- literal item",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "- literal item"
+  },
+  {
+    "type": "text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "\\*escaped* _raw_ $raw$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\*escaped\\* \\_raw\\_ \\$raw\\$"
+  },
+  {
+    "type": "paragraph_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "\\*escaped* _raw_ $raw$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "## \\*escaped\\* \\_raw\\_ \\$raw\\$"
+  },
+  {
+    "type": "figure_title",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "\\*escaped* _raw_ $raw$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\*escaped\\* \\_raw\\_ \\$raw\\$"
+  },
+  {
+    "type": "ref_text",
+    "lines": [
+      {
+        "bbox": [
+          0,
+          0,
+          300,
+          10
+        ],
+        "spans": [
+          {
+            "type": "text",
+            "content": "\\*escaped* _raw_ $raw$",
+            "bbox": [
+              0,
+              0,
+              300,
+              10
+            ]
+          }
+        ]
+      }
+    ],
+    "expected": "\\*escaped\\* \\_raw\\_ \\$raw\\$"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>Â±</td></tr></table>",
+    "expected": "<table><tr><td>Â±</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>cafÃ©</td></tr></table>",
+    "expected": "<table><tr><td>cafÃ©</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>Ã©</td></tr></table>",
+    "expected": "<table><tr><td>Ã©</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>Â</td></tr></table>",
+    "expected": "<table><tr><td>Â</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>±</td></tr></table>",
+    "expected": "<table><tr><td>±</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>é</td></tr></table>",
+    "expected": "<table><tr><td>é</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>中文</td></tr></table>",
+    "expected": "<table><tr><td>中文</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>â‚¬</td></tr></table>",
+    "expected": "<table><tr><td>â‚¬</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>Â± 与正常中文</td></tr></table>",
+    "expected": "<table><tr><td>Â± 与正常中文</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td><eq>x_{i}</eq></td></tr></table>",
+    "expected": "<table><tr><td> \\(x_{i}\\) </td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td><eq>3 . 5</eq></td></tr></table>",
+    "expected": "<table><tr><td>3.5</td></tr></table>"
+  },
+  {
+    "type": "table",
+    "html": "<table><tr><td>A &amp; B</td></tr></table>",
+    "expected": "<table><tr><td>A &amp; B</td></tr></table>"
+  },
+  {
+    "name": "image-False-0-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": ""
+  },
+  {
+    "name": "image-False-0-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": ""
+  },
+  {
+    "name": "image-False-0-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \nFollowing caption"
+  },
+  {
+    "name": "image-False-0-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \nFollowing caption"
+  },
+  {
+    "name": "image-False-32-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "image-False-32-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "image-False-32-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-False-32-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-False-21-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "image-False-21-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "image-False-21-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-False-21-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-True-0-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)"
+  },
+  {
+    "name": "image-True-0-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)"
+  },
+  {
+    "name": "image-True-0-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)  \nFollowing caption"
+  },
+  {
+    "name": "image-True-0-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)  \nFollowing caption"
+  },
+  {
+    "name": "image-True-32-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "image-True-32-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "image-True-32-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-True-32-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-True-21-False-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "image-True-21-False-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "image-True-21-True-False",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-True-21-True-True",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-False-0-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": ""
+  },
+  {
+    "name": "chart-False-0-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": ""
+  },
+  {
+    "name": "chart-False-0-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \nFollowing caption"
+  },
+  {
+    "name": "chart-False-0-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \nFollowing caption"
+  },
+  {
+    "name": "chart-False-32-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "chart-False-32-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "chart-False-32-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-False-32-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-False-21-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "chart-False-21-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "chart-False-21-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-False-21-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-True-0-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)"
+  },
+  {
+    "name": "chart-True-0-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)"
+  },
+  {
+    "name": "chart-True-0-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)  \nFollowing caption"
+  },
+  {
+    "name": "chart-True-0-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)  \nFollowing caption"
+  },
+  {
+    "name": "chart-True-32-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "chart-True-32-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```"
+  },
+  {
+    "name": "chart-True-32-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-True-32-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA[Start] --> B[End]",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA[Start] --> B[End]\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-True-21-False-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "chart-True-21-False-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        }
+      ]
+    },
+    "expected": "![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```"
+  },
+  {
+    "name": "chart-True-21-True-False",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "chart-True-21-True-True",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Following caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/diagram.jpg",
+          "mermaid": "flowchart TD\nA --> B\n",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Caption *one*",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Caption \\*one\\*  \n![](images/diagram.jpg)\n```mermaid\n\nflowchart TD\nA --> B\n\n\n```\n\nFollowing caption"
+  },
+  {
+    "name": "image-ocr-OCR caption",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "OCR caption",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：OCR caption</div>\n\nFootnote"
+  },
+  {
+    "name": "image-ocr-A < B & C > D",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "A < B & C > D",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：A < B & C > D</div>\n\nFootnote"
+  },
+  {
+    "name": "image-ocr-中文图注",
+    "visual": {
+      "type": "image",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "中文图注",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：中文图注</div>\n\nFootnote"
+  },
+  {
+    "name": "chart-ocr-OCR caption",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "OCR caption",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：OCR caption</div>\n\nFootnote"
+  },
+  {
+    "name": "chart-ocr-A < B & C > D",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "A < B & C > D",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：A < B & C > D</div>\n\nFootnote"
+  },
+  {
+    "name": "chart-ocr-中文图注",
+    "visual": {
+      "type": "chart",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Figure caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "chart",
+          "order": 1,
+          "image_path": "images/figure.jpg",
+          "mermaid": "",
+          "text": "中文图注",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Figure caption  \n![](images/figure.jpg)\n<div style=\"border:1px dashed #999; padding:8px; border-radius:4px;\">图注：中文图注</div>\n\nFootnote"
+  },
+  {
+    "name": "table-38-False",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": "<table><tr><td>value</td></tr></table>"
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption\n<table><tr><td>value</td></tr></table>\n\nTable footnote"
+  },
+  {
+    "name": "table-38-True",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": "<table><tr><td>value</td></tr></table>"
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption\n<table><tr><td>value</td></tr></table>\n\nTable footnote"
+  },
+  {
+    "name": "table-0-False",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption  \n![](images/table.jpg)  \nTable footnote"
+  },
+  {
+    "name": "table-0-True",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": ""
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption  \n![](images/table.jpg)  \nTable footnote"
+  },
+  {
+    "name": "table-35-False",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": "<table><tr><td>Â±</td></tr></table>"
+        },
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption\n<table><tr><td>Â±</td></tr></table>\n\nTable footnote"
+  },
+  {
+    "name": "table-35-True",
+    "visual": {
+      "type": "table",
+      "blocks": [
+        {
+          "type": "figure_title",
+          "order": 2,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table footnote",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "order": 1,
+          "image_path": "images/table.jpg",
+          "mermaid": "",
+          "text": "",
+          "html": "<table><tr><td>Â±</td></tr></table>"
+        },
+        {
+          "type": "figure_title",
+          "order": 0,
+          "lines": [
+            {
+              "bbox": [
+                0,
+                0,
+                300,
+                12
+              ],
+              "spans": [
+                {
+                  "type": "text",
+                  "content": "Table caption",
+                  "bbox": [
+                    0,
+                    0,
+                    300,
+                    12
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "expected": "Table caption\n<table><tr><td>Â±</td></tr></table>\n\nTable footnote"
+  }
+]

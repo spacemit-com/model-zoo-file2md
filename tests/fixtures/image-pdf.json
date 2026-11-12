@@ -1,0 +1,41 @@
+{
+  "provenance": "Installed Python Pillow JPEG quality 95, 444; PDFium scale 2; all native pixels matched reference SHA-256 on K3",
+  "cases": [
+    {
+      "width": 37,
+      "height": 53,
+      "expected_fnv1a64": 6315072930276074608,
+      "reference_sha256": "a6501e034c4b07bb4bc83f655ab7aa2b4055b920212cfc58011f3d84fa0e6f6d"
+    },
+    {
+      "width": 180,
+      "height": 120,
+      "expected_fnv1a64": 3542406935375187119,
+      "reference_sha256": "f781438e97d46e336ebdd3909630fd686d922d2cda7092f078f3ea34323afd98"
+    },
+    {
+      "width": 1191,
+      "height": 1684,
+      "expected_fnv1a64": 18332795465050521044,
+      "reference_sha256": "0358fdbf87403734dd01564cd2d39b892e00413d481621cd83c24e4b430ce27a"
+    },
+    {
+      "width": 1684,
+      "height": 1191,
+      "expected_fnv1a64": 17118755320113828742,
+      "reference_sha256": "0a453a8c2565d3243fdeb11ab7b3b594f1d7d663dada29737d6202618ee76227"
+    },
+    {
+      "width": 1,
+      "height": 19,
+      "expected_fnv1a64": 11800830883275284409,
+      "reference_sha256": "053b102cdf5df03118a71fa66b42e5ba9c7c4f8ca78018dab036f2a6c0500ea1"
+    },
+    {
+      "width": 21,
+      "height": 1,
+      "expected_fnv1a64": 12419196879759073707,
+      "reference_sha256": "c4bc205f3ff4a1f20349f0424353b33e83bc3e1815b4f17dfe3d360f1a9f5cb2"
+    }
+  ]
+}

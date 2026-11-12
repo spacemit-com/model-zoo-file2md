@@ -1,4 +1,6 @@
 #include "pipeline/document_postprocessor.hpp"
+#include "pipeline/native_text.hpp"
+#include "pipeline/table_merge.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -347,6 +349,9 @@ void RemoveEmptyBlocks(PageIR& page) {
 }
 
 void PostprocessDocument(DocumentIR& document) {
+    if(!document.pages.empty() && std::all_of(document.pages.begin(),document.pages.end(),[](const auto &page){return page.reference_layout;})){
+        FinishReferenceParagraphs(document);RemoveReferenceHeaderFooterDuplicates(document);MergeReferenceTables(document);return;
+    }
     for(auto&page:document.pages){RecoverEmbeddedHeadings(page);SplitAcademicAffiliations(page);}
     NormalizeHeadingLevels(document);
     for(size_t index=document.pages.size();index>1;--index){auto&previous_page=document.pages[index-2];auto&current_page=document.pages[index-1];if(previous_page.blocks.empty()||current_page.blocks.empty())continue;DocumentBlock*previous_table=nullptr,*current_table=nullptr;for(auto it=previous_page.blocks.rbegin();it!=previous_page.blocks.rend();++it)if(it->type=="table"&&!it->table_markdown.empty()&&(previous_page.height<=0||it->bbox.y2>=previous_page.height*.65f)){previous_table=&*it;break;}for(auto&block:current_page.blocks)if(block.type=="table"&&!block.table_markdown.empty()&&(current_page.height<=0||block.bbox.y1<=current_page.height*.35f)){current_table=&block;break;}bool merged=false;if(previous_table&&current_table)merged=MergeTableBlocks(*previous_table,*current_table);if(merged&&current_table){for(auto&block:current_page.blocks){if(&block==current_table)break;if(IsContinuationCaption(block))block.text.clear();}}if(!merged){auto&previous=previous_page.blocks.back();auto&current=current_page.blocks.front();MergeTextBlocks(previous_page,previous,current_page,current);}RemoveEmptyBlocks(current_page);}

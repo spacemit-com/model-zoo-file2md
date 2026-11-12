@@ -1,0 +1,1506 @@
+[
+  {
+    "coordinate": 0.5161289572715759,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5161290168762207,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 0.5161290764808655,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5483869314193726,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.548387050628662,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5483871698379517,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 3.612902879714966,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.612903118133545,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.612903356552124,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 7.741934776306152,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.7419352531433105,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.741935729980469,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 14.967741012573242,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.967741966247559,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 14.967742919921875,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 32.5161247253418,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 32.51612854003906,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 32.51613235473633,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 51.096771240234375,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 51.09677505493164,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 51.096778869628906,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 65.54837799072266,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 65.54838562011719,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 65.54839324951172,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 131.61288452148438,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 131.61289978027344,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 131.6129150390625,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 247.2257843017578,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 247.22579956054688,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 247.22581481933594,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 240.0
+  },
+  {
+    "coordinate": 463.9999694824219,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 464.0,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 464.0000305175781,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 465.0322265625,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 465.0322570800781,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 465.03228759765625,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 479.48382568359375,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 479.4838562011719,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 479.48388671875,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 0.49325624108314514,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.49325627088546753,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 0.4932563006877899,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.4797686338424683,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.4797687530517578,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.4797688722610474,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 3.452793598175049,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.452793836593628,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 3.452794075012207,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 7.398843288421631,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.398843765258789,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.398844242095947,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 14.304430961608887,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.304431915283203,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 14.30443286895752,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 31.07514190673828,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 31.075143814086914,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 31.075145721435547,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 48.832366943359375,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 48.83237075805664,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 48.832374572753906,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 62.6435432434082,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 62.64354705810547,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 62.643550872802734,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 125.78034210205078,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 125.78034973144531,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 125.78035736083984,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 236.2697296142578,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 236.26974487304688,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 236.26976013183594,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 240.0
+  },
+  {
+    "coordinate": 443.4373474121094,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 443.4373779296875,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 443.4374084472656,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 444.4238586425781,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 444.42388916015625,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 444.4239196777344,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 458.23504638671875,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 458.2350769042969,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 458.235107421875,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 473.03271484375,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 473.0327453613281,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 473.03277587890625,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 480.0
+  },
+  {
+    "coordinate": 504.60113525390625,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 511.0
+  },
+  {
+    "coordinate": 504.6011657714844,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 512.0
+  },
+  {
+    "coordinate": 504.6011962890625,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 512.0
+  },
+  {
+    "coordinate": 0.51557457447052,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5155746340751648,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5155746936798096,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5467238426208496,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5467239618301392,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 1.5467240810394287,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 3.609022378921509,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.609022617340088,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 3.609022855758667,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 7.733619213104248,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.733619689941406,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.7336201667785645,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 14.951663970947266,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.951664924621582,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.951665878295898,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 32.481197357177734,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 32.481201171875,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 32.481204986572266,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 51.04188537597656,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 51.04188919067383,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 51.041893005371094,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 65.47797393798828,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 65.47798156738281,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 65.47798919677734,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 131.47152709960938,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 131.47154235839844,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 131.4715576171875,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 246.96023559570312,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 246.9602508544922,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 246.96026611328125,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 240.0
+  },
+  {
+    "coordinate": 463.5015869140625,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 463.5016174316406,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 463.50164794921875,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 464.53271484375,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 464.5327453613281,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 464.53277587890625,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 478.96881103515625,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 478.9688415527344,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 478.9688720703125,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 494.4360656738281,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 480.0
+  },
+  {
+    "coordinate": 494.43609619140625,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 480.0
+  },
+  {
+    "coordinate": 494.4361267089844,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 480.0
+  },
+  {
+    "coordinate": 527.4328002929688,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 511.0
+  },
+  {
+    "coordinate": 527.432861328125,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 511.0
+  },
+  {
+    "coordinate": 527.4329223632812,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 512.0
+  },
+  {
+    "coordinate": 959.484375,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 930.0
+  },
+  {
+    "coordinate": 959.4844360351562,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 930.0
+  },
+  {
+    "coordinate": 959.4844970703125,
+    "map_extent": 960,
+    "image_extent": 931,
+    "expected": 930.0
+  },
+  {
+    "coordinate": 0.5161289572715759,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5161290168762207,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5161290764808655,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5483869314193726,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.548387050628662,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 1.5483871698379517,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 3.612902879714966,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.612903118133545,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.612903356552124,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 7.741934776306152,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.7419352531433105,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.741935729980469,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 14.967741012573242,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.967741966247559,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 14.967742919921875,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 32.5161247253418,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 32.51612854003906,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 32.51613235473633,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 51.096771240234375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 51.09677505493164,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 51.096778869628906,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 65.54837799072266,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 65.54838562011719,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 65.54839324951172,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 131.61288452148438,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 131.61289978027344,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 131.6129150390625,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 247.2257843017578,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 247.22579956054688,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 247.22581481933594,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 240.0
+  },
+  {
+    "coordinate": 463.9999694824219,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 464.0,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 464.0000305175781,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 465.0322265625,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 465.0322570800781,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 465.03228759765625,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 479.48382568359375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 479.4838562011719,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 479.48388671875,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 494.96771240234375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 494.9677429199219,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 494.9677734375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 480.0
+  },
+  {
+    "coordinate": 527.9999389648438,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 511.0
+  },
+  {
+    "coordinate": 528.0,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 511.0
+  },
+  {
+    "coordinate": 528.0000610351562,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 512.0
+  },
+  {
+    "coordinate": 960.5160522460938,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 930.0
+  },
+  {
+    "coordinate": 960.51611328125,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 930.0
+  },
+  {
+    "coordinate": 960.5161743164062,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 931.0
+  },
+  {
+    "coordinate": 990.4515380859375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 959.0
+  },
+  {
+    "coordinate": 990.4515991210938,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 959.0
+  },
+  {
+    "coordinate": 990.45166015625,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 960.0
+  },
+  {
+    "coordinate": 1279.4837646484375,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 1239.0
+  },
+  {
+    "coordinate": 1279.48388671875,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 1239.0
+  },
+  {
+    "coordinate": 1279.4840087890625,
+    "map_extent": 1280,
+    "image_extent": 1240,
+    "expected": 1239.0
+  },
+  {
+    "coordinate": 0.4999999701976776,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 0.5000000596046448,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.4999998807907104,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 1.5000001192092896,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 3.499999761581421,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 3.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 3.500000238418579,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 7.499999523162842,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 7.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 7.500000476837158,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 14.499999046325684,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 14.500000953674316,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 31.499998092651367,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 31.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 31.500001907348633,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 49.499996185302734,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 49.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 49.0
+  },
+  {
+    "coordinate": 49.500003814697266,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 50.0
+  },
+  {
+    "coordinate": 63.499996185302734,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 63.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 63.0
+  },
+  {
+    "coordinate": 63.500003814697266,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 64.0
+  },
+  {
+    "coordinate": 127.49999237060547,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 127.0
+  },
+  {
+    "coordinate": 127.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 127.50000762939453,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 128.0
+  },
+  {
+    "coordinate": 239.49998474121094,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 239.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 239.0
+  },
+  {
+    "coordinate": 239.50001525878906,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 240.0
+  },
+  {
+    "coordinate": 449.4999694824219,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 449.0
+  },
+  {
+    "coordinate": 449.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 449.5000305175781,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 450.4999694824219,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 450.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 450.0
+  },
+  {
+    "coordinate": 450.5000305175781,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 451.0
+  },
+  {
+    "coordinate": 464.4999694824219,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 464.0
+  },
+  {
+    "coordinate": 464.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 464.5000305175781,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 465.0
+  },
+  {
+    "coordinate": 479.4999694824219,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 479.5,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 479.5000305175781,
+    "map_extent": 480,
+    "image_extent": 480,
+    "expected": 479.0
+  },
+  {
+    "coordinate": 0.3404254913330078,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.3404255211353302,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 0.0
+  },
+  {
+    "coordinate": 0.3404255509376526,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.0212764739990234,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.021276593208313,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 1.0
+  },
+  {
+    "coordinate": 1.0212767124176025,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 2.0
+  },
+  {
+    "coordinate": 2.3829784393310547,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 2.382978677749634,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 3.0
+  },
+  {
+    "coordinate": 2.382978916168213,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 4.0
+  },
+  {
+    "coordinate": 5.106382369995117,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 5.106382846832275,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 7.0
+  },
+  {
+    "coordinate": 5.106383323669434,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 8.0
+  },
+  {
+    "coordinate": 9.872339248657227,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 9.872340202331543,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 14.0
+  },
+  {
+    "coordinate": 9.87234115600586,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 15.0
+  },
+  {
+    "coordinate": 21.446805953979492,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 21.446807861328125,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 31.0
+  },
+  {
+    "coordinate": 21.446809768676758,
+    "map_extent": 32,
+    "image_extent": 47,
+    "expected": 32.0
+  },
+  {
+    "coordinate": 464.0,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 449.0,
+    "observed_en10": true
+  },
+  {
+    "coordinate": 14.0,
+    "map_extent": 480,
+    "image_extent": 465,
+    "expected": 14.0,
+    "observed_en10": true
+  },
+  {
+    "coordinate": 91.0,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 92.0,
+    "observed_en10": true
+  },
+  {
+    "coordinate": 105.0,
+    "map_extent": 512,
+    "image_extent": 519,
+    "expected": 106.0,
+    "observed_en10": true
+  }
+]
