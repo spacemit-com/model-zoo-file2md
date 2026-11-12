@@ -415,7 +415,7 @@ async def convert(file: UploadFile = File(...)):
 | --- | --- |
 | 0.1.0 | 提供 C++/Python 接口，支持常见文档、图片和网页转 Markdown，以及进度、日志和模型加载回调 |
 | 0.1.1 | 修复 PDF 版面分析、跨栏阅读顺序和正文衔接问题 |
-| 0.1.2 | 与 MinerU 原生流水线逐字节对齐 Markdown 输出；增加图片输入、公式/表格/流程图解析增强 |
+| 0.1.2 | 增加图片输入、代码语言检测、公式/表格/流程图解析增强；支持 SpacemiT EP 端侧推理 |
 
 发布到 PyPI 前，应同步更新 `pyproject.toml`、`setup.py` 和
 `python/spacemit_file2md/__init__.py` 中的版本号。PyPI 不允许覆盖已发布的同版本
