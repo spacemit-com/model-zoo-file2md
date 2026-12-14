@@ -28,8 +28,10 @@ option(FILE2MD_REQUIRE_PDFIUM
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchFile2MDModel.cmake)
 
 find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
-# Explicit overrides take precedence over the system SpacemiT package on
-# riscv64. Other installations can provide an onnxruntime CMake config.
+# ONNX Runtime selection, in order:
+#   1. FILE2MD_ORT_LIBRARY / FILE2MD_ORT_ROOT (explicit, e.g. development builds);
+#   2. the system SpacemiT package on riscv64;
+#   3. find_package(onnxruntime).
 set(FILE2MD_ORT_ROOT "$ENV{FILE2MD_ORT_ROOT}" CACHE PATH "ONNX Runtime prefix")
 set(FILE2MD_ORT_LIBRARY "$ENV{FILE2MD_ORT_LIBRARY}" CACHE FILEPATH "ONNX Runtime shared library")
 set(FILE2MD_ORT_INCLUDE_DIR "" CACHE PATH "ONNX Runtime include directory")
