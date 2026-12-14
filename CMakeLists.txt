@@ -27,7 +27,31 @@ option(FILE2MD_REQUIRE_PDFIUM
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchFile2MDModel.cmake)
 
-find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
+set(_file2md_opencv_components core imgproc imgcodecs)
+if(NOT OpenCV_DIR AND "$ENV{OpenCV_DIR}" STREQUAL ""
+   AND NOT OpenCV_ROOT AND "$ENV{OpenCV_ROOT}" STREQUAL "")
+    # Versioned lookup skips OpenCV 4.6 before its targets are imported.
+    # OpenCV's config only accepts requests for the same major version.
+    find_package(OpenCV 4.7 QUIET CONFIG COMPONENTS ${_file2md_opencv_components})
+    if(NOT OpenCV_FOUND)
+        find_package(OpenCV 5 QUIET CONFIG COMPONENTS ${_file2md_opencv_components}
+            PATHS /opt/opencv-spacemit/lib/cmake/opencv5)
+    endif()
+    if(NOT OpenCV_FOUND)
+        find_package(OpenCV 4.7 QUIET CONFIG COMPONENTS ${_file2md_opencv_components}
+            PATHS /opt/opencv-spacemit/lib/cmake/opencv4 NO_DEFAULT_PATH)
+    endif()
+endif()
+if(NOT OpenCV_FOUND)
+    find_package(OpenCV QUIET CONFIG COMPONENTS ${_file2md_opencv_components})
+endif()
+if(NOT OpenCV_FOUND OR OpenCV_VERSION VERSION_LESS 4.7)
+    message(FATAL_ERROR
+        "File2MD requires OpenCV 4.7 or newer for JPEG 4:4:4 encoding. "
+        "Install a compatible libopencv-dev or opencv-spacemit, or set OpenCV_DIR "
+        "to a compatible installation. Clear an old OpenCV_DIR cache entry with -UOpenCV_DIR.")
+endif()
+message(STATUS "Using OpenCV ${OpenCV_VERSION} from ${OpenCV_DIR}")
 # ONNX Runtime selection, in order:
 #   1. FILE2MD_ORT_LIBRARY / FILE2MD_ORT_ROOT (explicit, e.g. development builds);
 #   2. the system SpacemiT package on riscv64;

@@ -7,7 +7,7 @@
   <license>Apache-2.0</license>
   <buildtool_depend>cmake</buildtool_depend>
   <build_depend>build-essential</build_depend>
-  <system_depend check="pkg-config --exists opencv4">libopencv-dev</system_depend>
+  <system_depend check="pkg-config --exists opencv4 || pkg-config --exists opencv5 || test -f /opt/opencv-spacemit/lib/cmake/opencv5/OpenCVConfig.cmake || test -f /opt/opencv-spacemit/lib/cmake/opencv4/OpenCVConfig.cmake">libopencv-dev</system_depend>
   <system_depend check="pkg-config --exists poppler-cpp">libpoppler-cpp-dev</system_depend>
   <system_depend check="pkg-config --exists libarchive">libarchive-dev</system_depend>
   <system_depend check="pkg-config --exists libxml-2.0">libxml2-dev</system_depend>

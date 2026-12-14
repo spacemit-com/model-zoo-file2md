@@ -28,7 +28,7 @@ File2MD 是可被上层应用调用的组件，不提供 HTTP Server。文件上
 ### 2.1 安装依赖
 
 - 编译环境：CMake ≥ 3.18、C++17 编译器、pkg-config；
-- 推理与图像：ONNX Runtime、OpenCV；
+- 推理与图像：ONNX Runtime、OpenCV ≥ 4.7；
 - 文档处理：Poppler、libarchive、LibreOffice；
 - PDF 渲染：可选 PDFium（`libpdfium.so`）；没有 PDFium 时使用 Poppler；
 - 网页处理：libcurl、libxml2、Chromium；
@@ -44,6 +44,10 @@ sudo apt install -y build-essential cmake pkg-config \
   spacemit-onnxruntime python3-spacemit-ort \
   libreoffice chromium python3-xlrd python3-pybind11
 ```
+
+图像转 PDF 需要 OpenCV 的 JPEG 4:4:4 编码参数。Bianbu 系统 OpenCV 低于 4.7 时，
+安装 `opencv-spacemit`，CMake 会查找 `/opt/opencv-spacemit` 下的 OpenCV 4 或 5。
+已有构建目录若缓存了旧版本，可用 CMake 参数 `-UOpenCV_DIR` 重新查找。
 
 主要 CMake 选项：
 
