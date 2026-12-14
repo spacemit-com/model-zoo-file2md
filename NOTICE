@@ -21,14 +21,11 @@ derivatives of that model.
 The Python wheel may include PDFium, which is distributed under its own
 license terms. See python/spacemit_file2md/PDFIUM_LICENSE for details.
 
-The SpacemiT ONNX Runtime execution provider (libspacemit_ep), SpeRT
-(libspert) and the ONNX Runtime build they were validated with are not part of
-this repository. They are downloaded at build time from the File2MD
-third-party archive as spacemit-ep-2.0.8-a0-file2md.tar.gz. ONNX Runtime is
-Copyright (c) Microsoft Corporation, distributed under the MIT License; its
-license and third-party notices ship in that archive under licenses/. The
-SpacemiT EP and SpeRT are provided by SpacemiT (Hangzhou) Technology Co., Ltd.
-The TCM runtime they use is provided by the system package spacemit-tcm.
+The system package spacemit-onnxruntime provides ONNX Runtime and the
+SpacemiT execution provider (libspacemit_ep). ONNX Runtime is Copyright (c)
+Microsoft Corporation and distributed under the MIT License. The SpacemiT EP
+and SpeRT are provided by SpacemiT (Hangzhou) Technology Co., Ltd. SpeRT
+(libspert) is provided by spacemit-runtime and TCM by spacemit-tcm.
 
 The OCR polygon offset implementation includes Clipper 6.4.2 by Angus Johnson,
 distributed under the Boost Software License, Version 1.0. Copyright and license
