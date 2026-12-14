@@ -28,87 +28,62 @@ option(FILE2MD_REQUIRE_PDFIUM
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchFile2MDModel.cmake)
 
 find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
-# ONNX Runtime selection, in order:
-#   1. FILE2MD_ORT_LIBRARY / FILE2MD_ORT_ROOT (explicit, e.g. development builds);
-#   2. the validated SpacemiT EP runtime set in ~/.cache/file2md/thirdparty
-#      (downloaded by cmake/FetchFile2MDSpacemitEP.cmake or scripts/download_ep.sh);
-#   3. the system SpacemiT ONNX Runtime used by ai-sdk packages;
-#   4. find_package(onnxruntime).
+# Explicit overrides take precedence over the system SpacemiT package on
+# riscv64. Other installations can provide an onnxruntime CMake config.
 set(FILE2MD_ORT_ROOT "$ENV{FILE2MD_ORT_ROOT}" CACHE PATH "ONNX Runtime prefix")
 set(FILE2MD_ORT_LIBRARY "$ENV{FILE2MD_ORT_LIBRARY}" CACHE FILEPATH "ONNX Runtime shared library")
-# Discover into local variables: find_file/find_path skip the search when a
-# variable is already defined, and the cache entries above are defined (empty)
-# from the first configure on. The cache is updated with the result afterwards
-# so repeated configures stay consistent.
-set(_file2md_ort_root "${FILE2MD_ORT_ROOT}")
+set(FILE2MD_ORT_INCLUDE_DIR "" CACHE PATH "ONNX Runtime include directory")
 set(_file2md_ort_library "${FILE2MD_ORT_LIBRARY}")
-include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/FetchFile2MDSpacemitEP.cmake)
-if(NOT _file2md_ort_library AND NOT _file2md_ort_root AND FILE2MD_SPACEMIT_EP_READY)
-    set(_file2md_ort_root "${FILE2MD_SPACEMIT_EP_ROOT}")
-endif()
-if(NOT _file2md_ort_library AND _file2md_ort_root)
+set(_file2md_ort_include_dir "${FILE2MD_ORT_INCLUDE_DIR}")
+if(NOT _file2md_ort_library AND FILE2MD_ORT_ROOT)
     # find_file caches its result even for local variables; use direct EXISTS
     # checks to stay cache-safe across repeated configures.
     foreach(_ort_name IN ITEMS
             "libonnxruntime.so.1"
             "libonnxruntime.so")
-        if(EXISTS "${_file2md_ort_root}/${_ort_name}")
-            set(_file2md_ort_library "${_file2md_ort_root}/${_ort_name}")
+        if(EXISTS "${FILE2MD_ORT_ROOT}/${_ort_name}")
+            set(_file2md_ort_library "${FILE2MD_ORT_ROOT}/${_ort_name}")
             break()
         endif()
-        if(EXISTS "${_file2md_ort_root}/lib/${_ort_name}")
-            set(_file2md_ort_library "${_file2md_ort_root}/lib/${_ort_name}")
+        if(EXISTS "${FILE2MD_ORT_ROOT}/lib/${_ort_name}")
+            set(_file2md_ort_library "${FILE2MD_ORT_ROOT}/lib/${_ort_name}")
             break()
         endif()
     endforeach()
 endif()
-if(NOT _file2md_ort_library AND EXISTS "/usr/lib/libonnxruntime.so.1.24.2+spacemit.a1")
-    set(_file2md_ort_library "/usr/lib/libonnxruntime.so.1.24.2+spacemit.a1")
+if(NOT _file2md_ort_library AND CMAKE_SYSTEM_PROCESSOR MATCHES "^riscv64")
+    find_library(_file2md_system_ort_library NAMES onnxruntime
+        PATHS "/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}" /usr/lib NO_DEFAULT_PATH)
+    set(_file2md_ort_library "${_file2md_system_ort_library}")
 endif()
-if(_file2md_ort_root)
+if(NOT _file2md_ort_include_dir AND FILE2MD_ORT_ROOT)
     foreach(_ort_inc_dir IN ITEMS
-            "${_file2md_ort_root}/include/onnxruntime"
-            "${_file2md_ort_root}/include")
+            "${FILE2MD_ORT_ROOT}/include/onnxruntime"
+            "${FILE2MD_ORT_ROOT}/include")
         if(EXISTS "${_ort_inc_dir}/onnxruntime_cxx_api.h")
             set(_file2md_ort_include_dir "${_ort_inc_dir}")
             break()
         endif()
     endforeach()
-endif()
-if(NOT _file2md_ort_include_dir)
-    foreach(_ort_inc_dir IN ITEMS
-            "/usr/include/onnxruntime"
-            "/usr/include")
-        if(EXISTS "${_ort_inc_dir}/onnxruntime_cxx_api.h")
-            set(_file2md_ort_include_dir "${_ort_inc_dir}")
-            break()
-        endif()
-    endforeach()
-endif()
-if(_file2md_ort_include_dir)
-    set(FILE2MD_ORT_INCLUDE_DIR "${_file2md_ort_include_dir}" CACHE PATH
-        "ONNX Runtime include directory" FORCE)
 endif()
 if(_file2md_ort_library)
-    set(FILE2MD_ORT_LIBRARY "${_file2md_ort_library}" CACHE FILEPATH
-        "ONNX Runtime shared library" FORCE)
-    if(_file2md_ort_root)
-        set(FILE2MD_ORT_ROOT "${_file2md_ort_root}" CACHE PATH "ONNX Runtime prefix" FORCE)
+    if(NOT _file2md_ort_include_dir)
+        find_path(_file2md_system_ort_include_dir NAMES onnxruntime_cxx_api.h
+            PATHS /usr/include/onnxruntime /usr/include NO_DEFAULT_PATH)
+        set(_file2md_ort_include_dir "${_file2md_system_ort_include_dir}")
     endif()
-endif()
-if(FILE2MD_ORT_LIBRARY)
-    message(STATUS "Using ONNX Runtime: ${FILE2MD_ORT_LIBRARY}")
-    # Installed binaries must still find an ONNX Runtime outside the system
-    # library path, e.g. the one in the third-party cache.
+    if(NOT _file2md_ort_include_dir)
+        message(FATAL_ERROR "ONNX Runtime headers not found. Install the development headers or set FILE2MD_ORT_INCLUDE_DIR.")
+    endif()
+    message(STATUS "Using ONNX Runtime: ${_file2md_ort_library}")
+    # Preserve runtime lookup for explicit libraries outside the system path.
     if(NOT DEFINED CMAKE_INSTALL_RPATH_USE_LINK_PATH)
         set(CMAKE_INSTALL_RPATH_USE_LINK_PATH ON)
     endif()
-endif()
-if(FILE2MD_ORT_LIBRARY)
     add_library(file2md_onnxruntime SHARED IMPORTED)
     set_target_properties(file2md_onnxruntime PROPERTIES
-        IMPORTED_LOCATION "${FILE2MD_ORT_LIBRARY}"
-        INTERFACE_INCLUDE_DIRECTORIES "${FILE2MD_ORT_INCLUDE_DIR}")
+        IMPORTED_LOCATION "${_file2md_ort_library}"
+        INTERFACE_INCLUDE_DIRECTORIES "${_file2md_ort_include_dir}")
 else()
     find_package(onnxruntime CONFIG REQUIRED)
     add_library(file2md_onnxruntime ALIAS onnxruntime::onnxruntime)
@@ -235,7 +210,6 @@ endif()
 target_compile_definitions(file2md PRIVATE
     FILE2MD_VERSION="${PROJECT_VERSION}"
     $<$<BOOL:${FILE2MD_PDFIUM_LIBRARY}>:FILE2MD_SYSTEM_PDFIUM_LIBRARY="${FILE2MD_PDFIUM_LIBRARY}">
-    FILE2MD_SPACEMIT_EP_NAME="${FILE2MD_SPACEMIT_EP_NAME}"
 )
 target_compile_options(file2md PRIVATE -Wall -Wextra -Wpedantic)
 # The installed OpenCV 5 wheel contracts caliper multiply/add operations on

@@ -53,37 +53,19 @@ sudo apt install -y build-essential cmake pkg-config \
 | `FILE2MD_BUILD_EXAMPLES` | ON | 构建 `file2md_demo` |
 | `FILE2MD_BUILD_TESTS` | ON | 构建 C++ 测试 |
 | `BUILD_PYTHON_BINDINGS` | OFF | 构建 pybind11 扩展 |
-| `FILE2MD_ORT_ROOT` | 空 | 指定 ONNX Runtime 安装前缀；设置后不下载 EP 运行库 |
-| `FILE2MD_SPACEMIT_EP_FETCH` | riscv64 上 ON | 下载经过校验的 SpacemiT EP 运行库（含配套 ONNX Runtime） |
+| `FILE2MD_ORT_ROOT` | 空 | 指定自定义 ONNX Runtime 的安装前缀 |
 | `FILE2MD_PDFIUM_FETCH` | ON | 系统没有 PDFium 时下载经过校验的运行库 |
 | `FILE2MD_REQUIRE_PDFIUM` | OFF | 找不到或无法下载 PDFium 时终止配置 |
 | `FILE2MD_MODEL_FETCH_OFF` | ON | 默认关闭 CMake 配置阶段的模型下载 |
 
-SpacemiT EP 运行库包含 `libspacemit_ep.so.2`（EP 2.0.8-a0）、它依赖的
-`libspert.so.1`（SpeRT 0.7.0）、经过验证的 ONNX Runtime `1.24.2+spacemit.a1`
-及其头文件。EP 在运行时直接使用进程内 ONNX Runtime 的内部符号，必须与同一套
-ONNX Runtime 一起使用。未通过 `FILE2MD_ORT_ROOT`/`FILE2MD_ORT_LIBRARY` 指定
-ONNX Runtime 时，CMake 会把这套运行库下载到：
+在 SpacemiT riscv64 系统上，CMake 默认链接 `spacemit-onnxruntime` 提供的
+`libonnxruntime.so`，并使用同一软件包的头文件。启用 SpacemiT EP 时，File2MD
+自动加载同目录的 `libspacemit_ep.so.2`。SpeRT 和 TCM 随系统软件包依赖安装。
 
-```text
-~/.cache/file2md/thirdparty/spacemit-ep-2.0.8-a0-file2md/
-```
-
-并用其中的 ONNX Runtime 构建；运行时自动加载同目录下的 EP，无需设置
-`LD_LIBRARY_PATH`。下载地址和手动下载方式：
-
-```text
-https://archive.spacemit.com/spacemit-ai/model_zoo/file2md/thirdparty/spacemit-ep-2.0.8-a0-file2md.tar.gz
-```
-
-```bash
-./scripts/download_ep.sh
-```
-
-下载文件使用固定 SHA-256 校验。TCM 由系统软件包 `spacemit-tcm` 提供（随
-`python3-spacemit-ort`/`spacemit-runtime` 安装），不包含在运行库中。需要使用其他
-EP 文件时，设置 `FILE2MD_SPACEMIT_EP_LIBRARY`；它必须与程序链接的 ONNX Runtime
-配套。
+使用自定义 ONNX Runtime 时，通过 `FILE2MD_ORT_ROOT` 或 `FILE2MD_ORT_LIBRARY`
+指定路径，并确保 `FILE2MD_SPACEMIT_EP_LIBRARY` 指定的 EP 或同目录的 EP 与该
+ONNX Runtime 配套。旧构建目录若缓存了专用包路径，可用 CMake 的
+`-U 'FILE2MD_ORT_*'` 清除相关缓存项后重新配置。
 
 PDFium 是 PDF 公式渲染的增强依赖，不打包进 Wheel。构建源码时，CMake 会查找系统
 `libpdfium.so`；找不到时从 File2MD 第三方归档下载到：
@@ -402,7 +384,7 @@ async def convert(file: UploadFile = File(...)):
 | --- | --- | --- |
 | 首次转换明显更慢 | 首次加载模型和初始化 ONNX Runtime | 启动服务时调用 `preload_models()`，性能评估同时报告冷启动和稳态结果 |
 | 报模型文件不存在 | 模型未下载或目录不正确 | 运行 `scripts/download_models.sh`，或设置 `FILE2MD_MODEL_DIR` |
-| `libspacemit_ep.so.2` 加载失败 | EP 运行库未下载，或与程序链接的 ONNX Runtime 不配套 | 运行 `scripts/download_ep.sh` 后重新配置构建，必要时设置 `FILE2MD_SPACEMIT_EP_LIBRARY` |
+| `libspacemit_ep.so.2` 加载失败 | 系统运行库缺失，或自定义 EP 与 ONNX Runtime 不配套 | 安装 `spacemit-onnxruntime`，或通过 `FILE2MD_SPACEMIT_EP_LIBRARY` 指定配套的 EP |
 | DOC/PPT 转换失败 | LibreOffice 未安装或无法启动 | 安装 LibreOffice，并确认 `soffice` 可执行 |
 | 网页正文为空 | 页面是 JS 空壳、WAF 挑战页或网络不可达 | 安装 Chromium，检查 DNS/代理；不要把挑战页当作正文 |
 | 网页转换很慢 | 开启了网页图片 OCR，或 Chromium 网络超时 | 普通文章设置 `web_image_ocr=False`，仅对必要图片启用 |
@@ -459,6 +441,5 @@ PDFium、Clipper 6.4.2、NumPy、OpenCV 5.0、fastText、Magika 等第三方组�
 声明见 `NOTICE`、`docs/licenses/` 以及 `src/third_party/` 下各组件目录。最终以仓库许可证
 文件为准。
 
-SpacemiT EP、SpeRT 和 ONNX Runtime 不包含在本仓库中，构建时从 File2MD 第三方
-归档下载；ONNX Runtime（MIT）的许可证和第三方声明随运行库一起分发，位于
-`spacemit-ep-2.0.8-a0-file2md/licenses/`。
+ONNX Runtime（MIT）和 SpacemiT EP 由系统软件包 `spacemit-onnxruntime` 提供。
+SpeRT 由系统软件包 `spacemit-runtime` 提供。

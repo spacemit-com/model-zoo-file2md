@@ -13,10 +13,6 @@
 #include <vector>
 #include <nlohmann/json.hpp>
 
-#ifndef FILE2MD_SPACEMIT_EP_NAME
-#define FILE2MD_SPACEMIT_EP_NAME "spacemit-ep-2.0.8-a0-file2md"
-#endif
-
 namespace file2md {
 namespace fs = std::filesystem;
 
@@ -74,9 +70,8 @@ SpaceMITApi &GlobalSpaceMITApi() {
   // The EP resolves ONNX Runtime internals from the process, so it must come
   // from the same runtime set as the linked library. Search order:
   //   1. FILE2MD_SPACEMIT_EP_LIBRARY (explicit override);
-  //   2. next to the linked ONNX Runtime (the File2MD third-party runtime set);
-  //   3. the third-party cache, when the linked runtime is the validated build;
-  //   4. the platform dynamic linker (system SpacemiT packages).
+  //   2. next to the linked ONNX Runtime (both ship in spacemit-onnxruntime);
+  //   3. the platform dynamic linker (system SpacemiT packages).
   std::vector<std::string> candidates;
   if (const char *configured = std::getenv("FILE2MD_SPACEMIT_EP_LIBRARY");
       configured && *configured) {
@@ -87,15 +82,6 @@ SpaceMITApi &GlobalSpaceMITApi() {
     const auto sibling = runtime_path.parent_path() / "libspacemit_ep.so.2";
     if (fs::exists(sibling, ignored))
       candidates.push_back(sibling.string());
-    const auto runtime_file = fs::canonical(runtime_path, ignored).filename().string();
-    if (runtime_file == "libonnxruntime.so.1.24.2+spacemit.a1") {
-      const auto cached = fs::path(FILE2MD_SPACEMIT_EP_NAME) / "lib/libspacemit_ep.so.2";
-      if (const char *thirdparty = std::getenv("FILE2MD_THIRDPARTY_DIR");
-          thirdparty && *thirdparty)
-        candidates.push_back((fs::path(thirdparty) / cached).string());
-      if (const char *home = std::getenv("HOME"); home && *home)
-        candidates.push_back((fs::path(home) / ".cache/file2md/thirdparty" / cached).string());
-    }
     candidates.emplace_back("libspacemit_ep.so.2");
   }
   std::string errors;
@@ -112,7 +98,7 @@ SpaceMITApi &GlobalSpaceMITApi() {
   }
   if (!loaded->handle)
     throw std::runtime_error(
-        "Failed to load SpacemiT EP (run scripts/download_ep.sh or set "
+        "Failed to load SpacemiT EP (install spacemit-onnxruntime or set "
         "FILE2MD_SPACEMIT_EP_LIBRARY):" + errors);
   loaded->init = reinterpret_cast<SpaceMITInitFn>(
       dlsym(loaded->handle, "OrtSessionOptionsSpaceMITEnvInit"));
